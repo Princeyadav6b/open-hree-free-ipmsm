@@ -1,15 +1,16 @@
-# open-hree-free-ipmsm-210kw (`v6.0` Mechanical Packaging + `v5.2.1` Active Core)
+# open-hree-free-ipmsm-210kw (`v6.1` Control + `v6.0` Mechanical + `v5.2.1` Active Core)
 
-![Release](https://img.shields.io/badge/Release-v6.0-blue)
+![Release](https://img.shields.io/badge/Release-v6.1-blue)
 ![Active Core](https://img.shields.io/badge/Active--Core-v5.2%20Frozen%20(64.91%20kg)-blue)
 ![Packaged Mass](https://img.shields.io/badge/Packaged%20Dry%20Mass-86.52%20kg%20(2.44%20kW%2Fkg)-success)
+![Peak Eff](https://img.shields.io/badge/Motor--Only%20Peak%20Eff-98.34%25-success)
 ![Envelope](https://img.shields.io/badge/Certified%20Envelope-14%2C040%20rpm%20(21%2F21%20Digital)-success)
 ![Magnets](https://img.shields.io/badge/HREE-Zero%20Dy%2FTb%20(0%25%20Ce%20NdPrFeB)-success)
 ![Extended](https://img.shields.io/badge/18k%20rpm%20Bare%20Steel-SF%201.35%20Pareto%20Wall-orange)
 ![Code License](https://img.shields.io/badge/Code-MIT-lightgrey)
 ![Hardware License](https://img.shields.io/badge/Hardware-CERN--OHL--P--2.0-lightgrey)
 
-Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Traction IPMSM** reference design combining the frozen **`v5.2`** active core (`y129_tw58_s240_L210`, `64.911 kg`), full **`v6.0`** parametric mechanical packaging (`Al 6061-T6` jacketed housing, bolted DE/NDE end-bells, `EN24` hollow spline shaft, `6208/6008-HYB` bearings, resolver, oil union, 3-phase HV terminal box — **`86.522 kg` dry, `2.44 kW/kg`, `0.000 mm³` interference**), production 2D wire-EDM `.dxf` lamination drawings, GD&T tolerance stack-up, structured BOMs, DFMEA safety analysis, and the `v5.3` Pareto-wall study.
+Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Traction IPMSM** reference design combining the frozen **`v5.2`** active core (`y129_tw58_s240_L210`, `64.911 kg`), full **`v6.0`** mechanical packaging (**`86.522 kg` dry, `2.44 kW/kg`, `0.000 mm³` interference**), and **`v6.1`** nonlinear FEM `(Id, Iq)` control LUTs, MTPA/FW efficiency map (`98.34%` motor-only peak), runnable `10 kHz` discrete-time FOC simulator, VESC/OpenInverter configs, and closed `−838 A` ASC demagnetization verification (`0.098%` vs `0.90·H_cj`).
 
 > **Release `v5.2.1` Scope Note (`2026-12-27`, Option A):** Re-baselines the headline digital certification envelope to **`14,040 rpm` overspeed** (`8.0:1` gearbox), where all **`21 / 21`** active-core simulation gates pass (`SF = 2.22` bonded / `2.01` split on `550 MPa` steel). Zero solver outputs were modified; the raw `18,000 rpm` `SF = 1.35` bare-steel check remains transparently reported as an extended target / hard Pareto wall (`v5.3`). **2D-FEM + FEMM 4.2 + ADI LTspice verified active-core digital baseline; NOT physical dyno-certified hardware.**
 
@@ -41,6 +42,21 @@ Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Tractio
 | **EN24 Hollow Shaft & Spline** | `L = 426 mm`, `Ø14 mm` oil bore + `6× Ø3.5 mm` jets, solid `DIN 5480 W36×1.5×22` spline (`τ = 54.0 MPa`, **`SF = 9.09`**) | [`cad/v6p0_cad_report.json`](cad/v6p0_cad_report.json) |
 | **Airgap / Shrink-Fit (`Ø44`)** | `14,040 rpm` airgap: WC `[0.924, 1.082] mm`, RSS `[0.971, 1.035] mm` · `H6/u6` fit (`SF = 5.29` hot @ `14,040 rpm`) | [`docs/TOLERANCE_STACKUP_V6P0.md`](docs/TOLERANCE_STACKUP_V6P0.md) |
 | **Exports & Wire-EDM DXFs** | Cutaway STL (`1.33 MB`): [`cad/v6p0_motor_cutaway.stl`](cad/v6p0_motor_cutaway.stl) · DXFs: [`stator`](cad/drawings/v5p2_stator_lamination_48slot.dxf), [`rotor`](cad/drawings/v5p2_rotor_lamination_8pole_doubleV.dxf) · Complete BOM: [`csv`](bom/bom_v6p0_complete.csv), [`json`](bom/bom_v6p0_complete.json) | `cad/drawings/`, `bom/` |
+
+---
+
+## `v6.1` Control LUTs, Motor-Only Efficiency Map & `10 kHz` FOC Verification
+
+Full engineering guide, IMC PI gains, cold `20 °C` nonlinear `Ψ_pm = 55.682 mWb` finding, and closed `−838.0 A` ASC demag check (`0.098%` vs `0.90·H_cj`, **ASC DEMAG-SAFE**) in [`docs/CONTROL_AND_INVERTER_V6P1.md`](docs/CONTROL_AND_INVERTER_V6P1.md).
+
+- **LUTs (`9×9` P2 FEM, `−0.014%` torque residual vs frozen `v5.2`):** [`control/luts/v6p1_dq_maps.json`](control/luts/v6p1_dq_maps.json) · [`v6p1_dq_maps.csv`](control/luts/v6p1_dq_maps.csv)
+- **Efficiency (motor-only, excl. inverter/gearbox/PWM):** Peak **`98.34%`** @ `6,518 rpm / 147 Nm` · WLTP `4k rpm / 80–120 Nm` **`98.25–98.27%`** · `100 kW` cont. **`97.92%`** · `14,040 rpm` FW (`m=0.95`) **`155.6 kW`**
+- **FOC `10 kHz` closed-loop:** `0 → 381 Nm` @ `5,280 rpm`: rise `1.20 ms`, settle(2%) **`1.60 ms`**, SS err **`1.12%`** · FW ramp `4k → 14.04k rpm`: `max |V_dq| = 222.69 V` (`<= 230.94 V`) · `14,040 rpm` ASC: `I_d,pk = −779.5 A`, brake `−113.7 Nm`
+- **Inverter configs:** [`vesc_v5p2_params.json`](control/inverter_configs/vesc_v5p2_params.json) · [`openinverter_v5p2_params.json`](control/inverter_configs/openinverter_v5p2_params.json) *(low-voltage bench auto-detect required before `400 V` bus energization)*
+
+![v6.1 Motor-Only Efficiency Map](control/plots/v6p1_efficiency_map.png)
+
+![v6.1 FOC Step, FW Ramp & ASC Response](control/plots/v6p1_foc_step_response.png)
 
 ---
 

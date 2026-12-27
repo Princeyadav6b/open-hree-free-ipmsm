@@ -1,0 +1,53 @@
+{
+  "release": "v6.1",
+  "controller": {
+    "f_sw_Hz": 10000.0,
+    "Ts_us": 100.0,
+    "imc_bw_Hz": 350.0,
+    "Kp_d": 0.18519053894479479,
+    "Ki_d": 8.023043715967324,
+    "Kp_q": 0.17789481464995177,
+    "Ki_q": 8.023043715967324,
+    "Kb_d": 5.399843888883003,
+    "Kb_q": 5.621299316496245,
+    "Ld_tune_uH": 84.21139910547498,
+    "Lq_tune_uH": 80.89382600558956,
+    "R_tune_ohm": 0.0036483059029673377,
+    "V_dc_V": 400.0,
+    "V_lin_circle_V": 230.94010767585033
+  },
+  "test_a_step_5280rpm_381Nm": {
+    "T_ref_Nm": 381.0,
+    "id_ref_A": -714.3827331133524,
+    "iq_ref_A": 578.495730865403,
+    "T_ss_Nm": 385.28496854874186,
+    "ss_error_pct": 1.124663661087102,
+    "rise_time_10_90_ms": 1.1999999999999997,
+    "settling_time_2pct_ms": 1.5999999999999999,
+    "passes_ss_error_lt_2pct": true,
+    "max_v_dq_V": 235.2963517031425
+  },
+  "test_b_fw_ramp_4k_to_14k_100kW": {
+    "rpm_start": 4000.0,
+    "rpm_end": 14040.0,
+    "max_v_dq_V": 222.69049553066355,
+    "v_hex_vertex_limit_V": 266.6666666666667,
+    "v_lin_circle_limit_V": 230.94010767585033,
+    "within_inscribed_circle": true,
+    "within_hex_svpwm": true,
+    "P_start_kW": 101.54030539426773,
+    "P_end_kW": 97.04079804289306
+  },
+  "test_c_asc_14040rpm": {
+    "id_init_A": -272.2424997179564,
+    "iq_init_A": 129.853011326051,
+    "id_peak_neg_A": -779.4953892377059,
+    "iq_peak_neg_A": -208.13675959226248,
+    "id_settled_A": -482.7416573317174,
+    "iq_settled_A": -10.375293751883248,
+    "peak_braking_torque_Nm": -113.68846990562452,
+    "peak_abs_torque_Nm": 113.68846990562452,
+    "model_note": "Synced constant-parameter dq plant (same Rs/Ld_inc/Lq_inc/Ld_app/Lq_app/psi_pm as inverter_v5p2.cir) so bipolar fault swing is not clipped to LUT grid bounds."
+  },
+  "runtime_s": 4.023176193237305
+}

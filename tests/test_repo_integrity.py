@@ -179,6 +179,7 @@ def test_markdown_local_links_and_images_exist() -> None:
         REPO_ROOT / "docs" / "V5P2_FINAL_AUDIT.md",
         REPO_ROOT / "docs" / "SAFETY_AND_FMEA.md",
         REPO_ROOT / "docs" / "TOLERANCE_STACKUP_V6P0.md",
+        REPO_ROOT / "docs" / "CONTROL_AND_INVERTER_V6P1.md",
         PARETO_DIR / "V5P3_PARETO_NOTE.md",
     ]
     link_re = re.compile(r'src="([^"]+)"|\]\(([^)#]+)\)')
@@ -243,4 +244,63 @@ def test_v6p0_packaging_cad_dxfs_and_complete_bom() -> None:
         rows = list(csv.DictReader(f))
     assert len(rows) == len(bom_j["items"])
     assert sum(float(r["mass_kg"]) for r in rows) == pytest.approx(s_json, abs=1e-4)
+
+
+def test_v6p1_control_luts_efficiency_foc_and_inverter_configs() -> None:
+    ctrl = REPO_ROOT / "control"
+    lut = _load_json(ctrl / "luts" / "v6p1_dq_maps.json")
+    mw = _load_json(ctrl / "mtpa_fw_results.json")
+    foc = _load_json(ctrl / "foc_sim_results.json")
+    vesc = _load_json(ctrl / "inverter_configs" / "vesc_v5p2_params.json")
+    oi = _load_json(ctrl / "inverter_configs" / "openinverter_v5p2_params.json")
+
+    # 1. LUT JSON & CSV shape, finite values & peak torque match vs frozen v5.2
+    nid, niq = lut["grid_shape"]
+    assert nid >= 7 and niq >= 7
+    ver = lut["verification_vs_frozen_v5p2"]
+    assert abs(ver["torque_residual_pct"]) < 1.0
+    csv_p = ctrl / "luts" / "v6p1_dq_maps.csv"
+    with csv_p.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == nid * niq
+    exp_cols = {"id_a", "iq_a", "psi_d_wb", "psi_q_wb", "ld_uh", "lq_uh", "torque_nm", "p_cu_w", "p_core_w"}
+    assert set(rows[0].keys()) == exp_cols
+    for r in rows:
+        assert all(math.isfinite(float(r[k])) for k in exp_cols)
+
+    # 2. Efficiency map, 14,040 rpm power & ASC demag-safe verification (incl. -838 A!)
+    assert 85.0 <= mw["peak_efficiency"]["eta_pct"] <= 99.5
+    assert mw["peak_14040rpm_m95"]["P_max_kW"] > 100.0
+    asc = mw["asc_fault_audit"]
+    assert asc["demag_safe_ss_150C"] is True
+    assert asc["demag_safe_ltspice_peak_150C"] is True
+    assert asc["ltspice_peak_150C_demag_pct_vs_knee90"] < 0.5
+
+    # 3. FOC closed-loop step, FW ramp & ASC sanity
+    ta = foc["test_a_step_5280rpm_381Nm"]
+    assert ta["passes_ss_error_lt_2pct"] is True
+    assert ta["ss_error_pct"] < 2.0
+    assert 0.2 <= ta["settling_time_2pct_ms"] <= 10.0
+    tb = foc["test_b_fw_ramp_4k_to_14k_100kW"]
+    assert tb["within_inscribed_circle"] is True
+    tc = foc["test_c_asc_14040rpm"]
+    assert -1200.0 < tc["id_peak_neg_A"] < -400.0
+
+    # 4. Inverter configs match LUTs & carry mandatory bench safety note
+    assert vesc["motor_pole_pairs"] == lut["pole_pairs"]
+    assert oi["polepairs"] == lut["pole_pairs"]
+    assert vesc["foc_motor_flux_linkage"] == pytest.approx(lut["psi_pm_150C_Wb"], abs=1e-4)
+    assert oi["flux_linkage_mWb_150C"] == pytest.approx(lut["psi_pm_150C_Wb"] * 1e3, abs=0.1)
+    assert "auto-detection" in vesc["safety_warning"].lower()
+    assert "auto-detection" in oi["safety_warning"].lower()
+
+    # 5. Plots exist & are non-empty
+    for rel in (
+        "control/plots/v6p1_efficiency_map.png",
+        "control/plots/v6p1_mtpa_fw_trajectories.png",
+        "control/plots/v6p1_foc_step_response.png",
+    ):
+        fp = REPO_ROOT / rel
+        assert fp.is_file() and fp.stat().st_size > 20_000, f"Missing/tiny plot: {fp}"
+
 
