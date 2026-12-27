@@ -1,0 +1,19 @@
+SPDX-License-Identifier: CERN-OHL-P-2.0
+Hardware License: CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0)
+Copyright (c) 2026 open-hree-free-ipmsm-210kw Contributors
+
+Covers hardware design files in this repository, including:
+  - cad/ (STEP/STL solid geometry and reports)
+  - simulation/femm42/*.fem (geometry/material definitions)
+  - simulation/ltspice/*.cir (equivalent circuit schematics/netlists)
+  - docs/plots/ and media/ hardware drawings/renders
+
+NOTE (offline packaging): This file provides the SPDX identifier and license
+reference header. Before public distribution, replace this placeholder with the
+canonical verbatim text of CERN-OHL-P v2 from:
+  https://ohwr.org/project/cernohl/wikis/Documents/CERN-OHL-version-2
+  https://spdx.org/licenses/CERN-OHL-P-2.0.html
+
+This hardware design is distributed "AS IS", WITHOUT WARRANTY OF ANY KIND,
+express or implied, including merchantability, fitness for a particular purpose,
+or safety certification. See README.md for engineering scope and limitations.

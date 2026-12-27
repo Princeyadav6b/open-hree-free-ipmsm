@@ -1,0 +1,40 @@
+* =====================================================================
+* inverter_v5.cir — Self-contained v5 210 kW / 380 Nm HREE-Free IPMSM
+* 400 V LFP Class Linear SVPWM Equivalent dq-Frame + Timed 3-Phase ASC
+* Synchronized directly to nonlinear 2D FEM (0.6 mm mesh, 150 C PM)
+* =====================================================================
+.param Rs=3.64830590e-03
+.param Ld_inc=8.42113991e-05
+.param Lq_inc=8.08938260e-05
+.param Ld_app=8.60202645e-05
+.param Lq_app=1.77077685e-04
+.param Psi_pm=4.29762511e-02
+.param PolePairs=4
+.param rpm=15000.00
+.param we={PolePairs*2*pi*rpm/60}
+.param T_asc=0.005000
+.param Vdc=400.00
+.param Vph_lim=230.9401
+
+* Pre-fault inverter command (steps to 0 V at T_asc = 3-phase ASC)
+Vd_cmd vd 0 PWL(0 -219.0530 0.004999 -219.0530 0.005000 0)
+Vq_cmd vq 0 PWL(0 -69.0665 0.004999 -69.0665 0.005000 0)
+
+* d-axis electrical branch: vd = Rs*id + Ld_inc*did/dt - we*Lq_app*iq
+Rd vd nd {Rs}
+Ld nd nbd {Ld_inc} IC=-546.4364
+B_emfd nbd 0 V = -we * Lq_app * I(Lq)
+
+* q-axis electrical branch: vq = Rs*iq + Lq_inc*diq/dt + we*(Psi_pm + Ld_app*id)
+Rq vq nq {Rs}
+Lq nq nbq {Lq_inc} IC=142.9927
+B_emfq nbq 0 V = we * (Psi_pm + Ld_app * I(Ld))
+
+* Instantaneous electromagnetic torque telemetry node (1 V = 1 Nm)
+B_torque trq 0 V = 1.5 * PolePairs * ((Psi_pm + Ld_app * I(Ld)) * I(Lq) - (Lq_app * I(Lq)) * I(Ld))
+R_trq trq 0 1Meg
+
+* Reference nominal 5,280 rpm parameters logged for traceability:
+*   5280rpm_vd=-226.549V  vq=-38.868V  id=-714.96A  iq=571.97A
+.tran 1u 0.0300 0 10u uic
+.end

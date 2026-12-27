@@ -1,0 +1,540 @@
+{
+  "mesh_1mm": {
+    "loaded_5280rpm_210kW": {
+      "id_A": -714.9635231997314,
+      "iq_A": 571.9708185597851,
+      "demag_150C": {
+        "T_mag_C": 150.0,
+        "Br_T": 1.20771,
+        "Hcj_kAm": 726.2500000000001,
+        "Hcj_knee_90_kAm": 653.6250000000001,
+        "min_Hpar_kAm": -749.2931344962706,
+        "p01_Hpar_kAm": -462.9790592340468,
+        "p05_Hpar_kAm": -384.5977580708544,
+        "min_Bpar_T": 0.21904100117812414,
+        "p01_Bpar_T": 0.59682352327265,
+        "margin_min_vs_Hcj_kAm": -23.043134496270447,
+        "margin_p01_vs_Hcj_kAm": 263.2709407659533,
+        "margin_min_vs_knee90_kAm": -95.66813449627044,
+        "margin_p01_vs_knee90_kAm": 190.64594076595327,
+        "demag_area_pct_vs_Hcj": 0.031548590920694584,
+        "demag_area_pct_vs_knee90": 0.031548590920694584,
+        "per_magnet": {
+          "mag_L1_0_pos": {
+            "min_Hpar_kAm": -749.2931344962706,
+            "min_Bpar_T": 0.21904100117812414,
+            "demag_frac_100_pct": 0.09891550687165138,
+            "demag_frac_90_pct": 0.09891550687165138
+          },
+          "mag_L1_1_pos": {
+            "min_Hpar_kAm": -573.7556152947998,
+            "min_Bpar_T": 0.4506573010942655,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_pos": {
+            "min_Hpar_kAm": -271.95809216189923,
+            "min_Bpar_T": 0.8488697513435502,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_0_neg": {
+            "min_Hpar_kAm": -748.6160477573121,
+            "min_Bpar_T": 0.21993439608260512,
+            "demag_frac_100_pct": 0.09891550687165138,
+            "demag_frac_90_pct": 0.09891550687165138
+          },
+          "mag_L1_1_neg": {
+            "min_Hpar_kAm": -639.2798730486415,
+            "min_Bpar_T": 0.36420007984188024,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_neg": {
+            "min_Hpar_kAm": -271.8124934580832,
+            "min_Bpar_T": 0.8490618643072281,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          }
+        }
+      }
+    },
+    "asc_15000rpm": {
+      "rpm": 15000.0,
+      "f_e_Hz": 1000.0,
+      "R_s_ohm": 0.008807568248599558,
+      "id_ss_A": -419.88920330554976,
+      "iq_ss_A": -3.6522855949471293,
+      "I_ss_pk_A": 419.90508718356386,
+      "v_d_res_V": 1.2747181665773155e-07,
+      "v_q_res_V": 1.1388307595630587e-06,
+      "voltage_residual_V": 1.1459426525655616e-06,
+      "passes_1e5V_gate": true,
+      "newton_iters": 2,
+      "T_vw_Nm": -10.129870687612131,
+      "T_dq_Nm": -1.4829608562140193,
+      "psi_d_Wb": 5.119838409807064e-06,
+      "psi_q_Wb": -0.0005885872788456084,
+      "demag_150C": {
+        "T_mag_C": 150.0,
+        "Br_T": 1.20771,
+        "Hcj_kAm": 726.2500000000001,
+        "Hcj_knee_90_kAm": 653.6250000000001,
+        "min_Hpar_kAm": -609.6080012760196,
+        "p01_Hpar_kAm": -366.2307693473201,
+        "p05_Hpar_kAm": -284.5212335062244,
+        "min_Bpar_T": 0.4033511922811138,
+        "p01_Bpar_T": 0.7244798843099669,
+        "margin_min_vs_Hcj_kAm": 116.6419987239805,
+        "margin_p01_vs_Hcj_kAm": 360.01923065268,
+        "margin_min_vs_knee90_kAm": 44.01699872398051,
+        "margin_p01_vs_knee90_kAm": 287.39423065268,
+        "demag_area_pct_vs_Hcj": 0.0,
+        "demag_area_pct_vs_knee90": 0.0,
+        "per_magnet": {
+          "mag_L1_0_pos": {
+            "min_Hpar_kAm": -609.5672632894865,
+            "min_Bpar_T": 0.4034049447879839,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_1_pos": {
+            "min_Hpar_kAm": -543.0288213739307,
+            "min_Bpar_T": 0.49120035051533695,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_pos": {
+            "min_Hpar_kAm": -265.6040296991315,
+            "min_Bpar_T": 0.8572537392440126,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_0_neg": {
+            "min_Hpar_kAm": -609.6080012760196,
+            "min_Bpar_T": 0.4033511922811138,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_1_neg": {
+            "min_Hpar_kAm": -537.0953303012803,
+            "min_Bpar_T": 0.49902940754020797,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_neg": {
+            "min_Hpar_kAm": -265.6901908201712,
+            "min_Bpar_T": 0.8571400523231616,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          }
+        }
+      }
+    },
+    "asc_18000rpm": {
+      "rpm": 18000.0,
+      "f_e_Hz": 1200.0,
+      "R_s_ohm": 0.01139869460013886,
+      "id_ss_A": -419.88499408885014,
+      "iq_ss_A": -3.8412245877620776,
+      "I_ss_pk_A": 419.90256401613857,
+      "v_d_res_V": -1.6572343497500697e-10,
+      "v_q_res_V": -1.4237919794546361e-08,
+      "voltage_residual_V": 1.4238884237637266e-08,
+      "passes_1e5V_gate": true,
+      "newton_iters": 2,
+      "T_vw_Nm": -10.28226690513286,
+      "T_dq_Nm": -1.5993455525821294,
+      "psi_d_Wb": 5.807156931279854e-06,
+      "psi_q_Wb": -0.000634781640819085,
+      "demag_150C": {
+        "T_mag_C": 150.0,
+        "Br_T": 1.20771,
+        "Hcj_kAm": 726.2500000000001,
+        "Hcj_knee_90_kAm": 653.6250000000001,
+        "min_Hpar_kAm": -609.6064786295544,
+        "p01_Hpar_kAm": -366.22932788980614,
+        "p05_Hpar_kAm": -284.52005371722385,
+        "min_Bpar_T": 0.4033532013657926,
+        "p01_Bpar_T": 0.7244817862683481,
+        "margin_min_vs_Hcj_kAm": 116.64352137044573,
+        "margin_p01_vs_Hcj_kAm": 360.02067211019397,
+        "margin_min_vs_knee90_kAm": 44.018521370445725,
+        "margin_p01_vs_knee90_kAm": 287.39567211019397,
+        "demag_area_pct_vs_Hcj": 0.0,
+        "demag_area_pct_vs_knee90": 0.0,
+        "per_magnet": {
+          "mag_L1_0_pos": {
+            "min_Hpar_kAm": -609.5655440953444,
+            "min_Bpar_T": 0.4034072132112124,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_1_pos": {
+            "min_Hpar_kAm": -543.0675196185089,
+            "min_Bpar_T": 0.4911492893845699,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_pos": {
+            "min_Hpar_kAm": -265.6039386584943,
+            "min_Bpar_T": 0.8572538593693033,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_0_neg": {
+            "min_Hpar_kAm": -609.6064786295544,
+            "min_Bpar_T": 0.4033532013657926,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_1_neg": {
+            "min_Hpar_kAm": -537.0483423493936,
+            "min_Bpar_T": 0.49909140668207913,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_neg": {
+            "min_Hpar_kAm": -265.6901777033609,
+            "min_Bpar_T": 0.857140069630385,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          }
+        }
+      }
+    },
+    "transient_fault_1p6x_id_ss_15k": {
+      "id_transient_A": -671.8227252888796,
+      "iq_transient_A": 0.0,
+      "demag_150C": {
+        "T_mag_C": 150.0,
+        "Br_T": 1.20771,
+        "Hcj_kAm": 726.2500000000001,
+        "Hcj_knee_90_kAm": 653.6250000000001,
+        "min_Hpar_kAm": -724.6171286361664,
+        "p01_Hpar_kAm": -460.14779940624015,
+        "p05_Hpar_kAm": -368.9026763666664,
+        "min_Bpar_T": 0.25160022384474157,
+        "p01_Bpar_T": 0.6005592826043354,
+        "margin_min_vs_Hcj_kAm": 1.6328713638336632,
+        "margin_p01_vs_Hcj_kAm": 266.10220059375996,
+        "margin_min_vs_knee90_kAm": -70.99212863616634,
+        "margin_p01_vs_knee90_kAm": 193.47720059375996,
+        "demag_area_pct_vs_Hcj": 0.0,
+        "demag_area_pct_vs_knee90": 0.031548590920694584,
+        "per_magnet": {
+          "mag_L1_0_pos": {
+            "min_Hpar_kAm": -724.5756118080707,
+            "min_Bpar_T": 0.2516550040088429,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.09891550687165138
+          },
+          "mag_L1_1_pos": {
+            "min_Hpar_kAm": -619.5088249785789,
+            "min_Bpar_T": 0.39028736317756557,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_pos": {
+            "min_Hpar_kAm": -270.1380582408864,
+            "min_Bpar_T": 0.8512712295256764,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_0_neg": {
+            "min_Hpar_kAm": -724.6171286361664,
+            "min_Bpar_T": 0.25160022384474157,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.09891550687165138
+          },
+          "mag_L1_1_neg": {
+            "min_Hpar_kAm": -613.6242331781996,
+            "min_Bpar_T": 0.39805189913273303,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_neg": {
+            "min_Hpar_kAm": -270.2248884715892,
+            "min_Bpar_T": 0.8511566597354243,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          }
+        }
+      }
+    }
+  },
+  "mesh_06mm": {
+    "loaded_5280rpm_210kW": {
+      "id_A": -714.9635231997314,
+      "iq_A": 571.9708185597851,
+      "demag_150C": {
+        "T_mag_C": 150.0,
+        "Br_T": 1.20771,
+        "Hcj_kAm": 726.2500000000001,
+        "Hcj_knee_90_kAm": 653.6250000000001,
+        "min_Hpar_kAm": -768.6250824968291,
+        "p01_Hpar_kAm": -460.7844292278526,
+        "p05_Hpar_kAm": -384.2091190247736,
+        "min_Bpar_T": 0.19353309673450747,
+        "p01_Bpar_T": 0.5997192693446691,
+        "margin_min_vs_Hcj_kAm": -42.37508249682898,
+        "margin_p01_vs_Hcj_kAm": 265.4655707721475,
+        "margin_min_vs_knee90_kAm": -115.00008249682898,
+        "margin_p01_vs_knee90_kAm": 192.84057077214752,
+        "demag_area_pct_vs_Hcj": 0.011781119100399766,
+        "demag_area_pct_vs_knee90": 0.051139232036380905,
+        "per_magnet": {
+          "mag_L1_0_pos": {
+            "min_Hpar_kAm": -768.4106475364957,
+            "min_Bpar_T": 0.19381603699885103,
+            "demag_frac_100_pct": 0.03937974218381097,
+            "demag_frac_90_pct": 0.16880157441949878
+          },
+          "mag_L1_1_pos": {
+            "min_Hpar_kAm": -570.3827423788059,
+            "min_Bpar_T": 0.45510770205950446,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_pos": {
+            "min_Hpar_kAm": -290.6784236996976,
+            "min_Bpar_T": 0.824168855810147,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_0_neg": {
+            "min_Hpar_kAm": -768.6250824968291,
+            "min_Bpar_T": 0.19353309673450747,
+            "demag_frac_100_pct": 0.03449584676155298,
+            "demag_frac_90_pct": 0.15187601594397246
+          },
+          "mag_L1_1_neg": {
+            "min_Hpar_kAm": -650.670050897129,
+            "min_Bpar_T": 0.3491710942400868,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_neg": {
+            "min_Hpar_kAm": -290.45283069628283,
+            "min_Bpar_T": 0.8244665187654832,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          }
+        }
+      }
+    },
+    "asc_15000rpm": {
+      "rpm": 15000.0,
+      "f_e_Hz": 1000.0,
+      "R_s_ohm": 0.008807568248599558,
+      "id_ss_A": -419.7428871306155,
+      "iq_ss_A": -3.65001603022918,
+      "I_ss_pk_A": 419.75875680415,
+      "v_d_res_V": 8.00729145211676e-08,
+      "v_q_res_V": 1.1858174317341819e-06,
+      "voltage_residual_V": 1.1885178387574017e-06,
+      "passes_1e5V_gate": true,
+      "newton_iters": 2,
+      "T_vw_Nm": -10.127055276783993,
+      "T_dq_Nm": -1.481927439991865,
+      "psi_d_Wb": 5.116664484719577e-06,
+      "psi_q_Wb": -0.0005883821699665121,
+      "demag_150C": {
+        "T_mag_C": 150.0,
+        "Br_T": 1.20771,
+        "Hcj_kAm": 726.2500000000001,
+        "Hcj_knee_90_kAm": 653.6250000000001,
+        "min_Hpar_kAm": -631.17435866003,
+        "p01_Hpar_kAm": -368.4884769282295,
+        "p05_Hpar_kAm": -284.1145538667567,
+        "min_Bpar_T": 0.37489505411374835,
+        "p01_Bpar_T": 0.7215009093389086,
+        "margin_min_vs_Hcj_kAm": 95.07564133997018,
+        "margin_p01_vs_Hcj_kAm": 357.7615230717706,
+        "margin_min_vs_knee90_kAm": 22.450641339970172,
+        "margin_p01_vs_knee90_kAm": 285.1365230717706,
+        "demag_area_pct_vs_Hcj": 0.0,
+        "demag_area_pct_vs_knee90": 0.0,
+        "per_magnet": {
+          "mag_L1_0_pos": {
+            "min_Hpar_kAm": -630.587986003905,
+            "min_Bpar_T": 0.37566875460582244,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_1_pos": {
+            "min_Hpar_kAm": -552.0227236796799,
+            "min_Bpar_T": 0.47933317600278147,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_pos": {
+            "min_Hpar_kAm": -284.2165435550157,
+            "min_Bpar_T": 0.8326951057903293,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_0_neg": {
+            "min_Hpar_kAm": -631.17435866003,
+            "min_Bpar_T": 0.37489505411374835,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_1_neg": {
+            "min_Hpar_kAm": -545.9288388808749,
+            "min_Bpar_T": 0.4873738675633959,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_neg": {
+            "min_Hpar_kAm": -284.2192298855362,
+            "min_Bpar_T": 0.8326915612607134,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          }
+        }
+      }
+    },
+    "asc_18000rpm": {
+      "rpm": 18000.0,
+      "f_e_Hz": 1200.0,
+      "R_s_ohm": 0.01139869460013886,
+      "id_ss_A": -419.73871295501084,
+      "iq_ss_A": -3.8387370206047065,
+      "I_ss_pk_A": 419.7562662486915,
+      "v_d_res_V": -3.441273932480726e-10,
+      "v_q_res_V": -1.4702512325659445e-08,
+      "voltage_residual_V": 1.47065391016701e-08,
+      "passes_1e5V_gate": true,
+      "newton_iters": 2,
+      "T_vw_Nm": -10.27927413473481,
+      "T_dq_Nm": -1.598231294389346,
+      "psi_d_Wb": 5.803396168554891e-06,
+      "psi_q_Wb": -0.0006345604931491159,
+      "demag_150C": {
+        "T_mag_C": 150.0,
+        "Br_T": 1.20771,
+        "Hcj_kAm": 726.2500000000001,
+        "Hcj_knee_90_kAm": 653.6250000000001,
+        "min_Hpar_kAm": -631.1728753835254,
+        "p01_Hpar_kAm": -368.5151575915343,
+        "p05_Hpar_kAm": -284.1125274992539,
+        "min_Bpar_T": 0.37489701125098773,
+        "p01_Bpar_T": 0.7214657050330594,
+        "margin_min_vs_Hcj_kAm": 95.07712461647473,
+        "margin_p01_vs_Hcj_kAm": 357.7348424084658,
+        "margin_min_vs_knee90_kAm": 22.452124616474727,
+        "margin_p01_vs_knee90_kAm": 285.1098424084658,
+        "demag_area_pct_vs_Hcj": 0.0,
+        "demag_area_pct_vs_knee90": 0.0,
+        "per_magnet": {
+          "mag_L1_0_pos": {
+            "min_Hpar_kAm": -630.5863176722938,
+            "min_Bpar_T": 0.37567095591752253,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_1_pos": {
+            "min_Hpar_kAm": -552.0634263777835,
+            "min_Bpar_T": 0.4792794700578974,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_pos": {
+            "min_Hpar_kAm": -284.21645344900696,
+            "min_Bpar_T": 0.8326952246824069,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_0_neg": {
+            "min_Hpar_kAm": -631.1728753835254,
+            "min_Bpar_T": 0.37489701125098773,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_1_neg": {
+            "min_Hpar_kAm": -545.8794948453104,
+            "min_Bpar_T": 0.4874389754844395,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_neg": {
+            "min_Hpar_kAm": -284.2192159056026,
+            "min_Bpar_T": 0.8326915797068012,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          }
+        }
+      }
+    },
+    "transient_fault_1p6x_id_ss_15k": {
+      "id_transient_A": -671.5886194089849,
+      "iq_transient_A": 0.0,
+      "demag_150C": {
+        "T_mag_C": 150.0,
+        "Br_T": 1.20771,
+        "Hcj_kAm": 726.2500000000001,
+        "Hcj_knee_90_kAm": 653.6250000000001,
+        "min_Hpar_kAm": -744.7684702454017,
+        "p01_Hpar_kAm": -465.4677182285496,
+        "p05_Hpar_kAm": -369.5783516968376,
+        "min_Bpar_T": 0.22501115500573,
+        "p01_Bpar_T": 0.5935398150905937,
+        "margin_min_vs_Hcj_kAm": -18.518470245401492,
+        "margin_p01_vs_Hcj_kAm": 260.7822817714505,
+        "margin_min_vs_knee90_kAm": -91.14347024540149,
+        "margin_p01_vs_knee90_kAm": 188.15728177145053,
+        "demag_area_pct_vs_Hcj": 0.011781119100399766,
+        "demag_area_pct_vs_knee90": 0.04325863934740877,
+        "per_magnet": {
+          "mag_L1_0_pos": {
+            "min_Hpar_kAm": -743.8952377074337,
+            "min_Bpar_T": 0.22616335819471534,
+            "demag_frac_100_pct": 0.03937974218381097,
+            "demag_frac_90_pct": 0.1193849255277487
+          },
+          "mag_L1_1_pos": {
+            "min_Hpar_kAm": -628.1948577471907,
+            "min_Bpar_T": 0.37882641294898717,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_pos": {
+            "min_Hpar_kAm": -288.82621542874926,
+            "min_Bpar_T": 0.8266127870468574,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L1_0_neg": {
+            "min_Hpar_kAm": -744.7684702454017,
+            "min_Bpar_T": 0.22501115500573,
+            "demag_frac_100_pct": 0.03449584676155298,
+            "demag_frac_90_pct": 0.15187601594397246
+          },
+          "mag_L1_1_neg": {
+            "min_Hpar_kAm": -622.0447810879966,
+            "min_Bpar_T": 0.38694124792263307,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          },
+          "mag_L2_0_neg": {
+            "min_Hpar_kAm": -288.8272398915737,
+            "min_Bpar_T": 0.8266114353000065,
+            "demag_frac_100_pct": 0.0,
+            "demag_frac_90_pct": 0.0
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "asc_15k_res_lt_1e5V": true,
+    "asc_18k_res_lt_1e5V": true,
+    "loaded_demag_vs_Hcj": true,
+    "loaded_demag_vs_knee90": true,
+    "asc_15k_demag_vs_knee90": true,
+    "asc_18k_demag_vs_knee90": true,
+    "transient_demag_vs_Hcj": true,
+    "transient_demag_vs_knee90": true
+  }
+}
