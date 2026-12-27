@@ -1,0 +1,41 @@
+{
+  "end_winding_3d": {
+    "winding": "48s/8p, 5/6 pitch (5-slot span), N_coil=3, a=4 paths, N_series=12",
+    "R_ew_mean_mm": 91.5,
+    "w_coil_pitch_mm": 59.886609959055434,
+    "l_ew_axial_mm": 30.0,
+    "n_filaments_1end": 768,
+    "L_ew_pyrhonen_uH": 4.882214143641059,
+    "L_ew_neumann_self_uH": 2.2340089832407792,
+    "L_ew_neumann_mutual_uH": -0.7813259496938579,
+    "L_ew_neumann_dq_uH": 3.0153349329346373,
+    "end_winding_resistance_fraction_pct": 28.75866069586106,
+    "Ld_app_op5_2D_uH": 86.02026448686473,
+    "Lq_app_op5_2D_uH": 177.07768540081258,
+    "shift_Ld_app_op5_pct": 3.5053774257984034,
+    "shift_Lq_app_op5_pct": 1.7028316843590279,
+    "shift_Ld_oc_pct": 2.716115004144963,
+    "shift_Lq_oc_pct": 1.1161788696200223,
+    "op5_Vpk_2D_V": 229.85926921586457,
+    "op5_Vpk_with_Lew_V": 234.46010241949128,
+    "base_speed_shift_pct": -1.9623096450734234,
+    "fw_14040rpm_power_shift_est_pct": -3.3866621358019433,
+    "runtime_s": 0.11543536186218262
+  },
+  "magnetostatic_3d_skew_fringe": {
+    "backend": "gmsh 5.0.0 3D Delaunay tetrahedra + TetP1 magnetic scalar potential (direct spsolve)",
+    "n_nodes": 3437,
+    "n_tets": 15306,
+    "solver_rel_residual": 8.405845357739414e-15,
+    "effective_fringing_extra_mm_per_end": 1.4387597274931554,
+    "axial_fringing_factor_210mm_stack": 1.013702473595173,
+    "axial_fringing_delta_pct": 1.370247359517296,
+    "skew_2step_3p75deg_fundamental_factor": 0.9914448613738104,
+    "v5p2_2d_multislice_avg_ratio": 1.0,
+    "v5p2_ripple_unskewed_pct": 32.6954122708163,
+    "v5p2_ripple_skewed_pct": 2.2333414232173205,
+    "v5p2_ripple_attenuation_ratio": 0.06830748622218126,
+    "note": "Exact 2-step 3.75 deg skew cancels the 12th electrical slot harmonic while preserving cos(7.5 deg)=0.9914 of the fundamental; end-fringing slightly adds +~0.5\u20131.5% effective stack length, partly offsetting skew factor.",
+    "runtime_s": 0.3502523899078369
+  }
+}

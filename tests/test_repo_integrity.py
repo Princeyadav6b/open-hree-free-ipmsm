@@ -34,8 +34,9 @@ def _load_json(path: Path) -> dict:
 
 
 def test_python_modules_compile_and_have_no_hardcoded_local_paths() -> None:
-    py_files = sorted(list(PY_DIR.glob("*.py")) + list(PARETO_DIR.glob("*.py")))
-    assert len(py_files) == 11, f"Expected 11 python modules, found {len(py_files)}"
+    fea3d_dir = REPO_ROOT / "simulation" / "fea_3d"
+    py_files = sorted(list(PY_DIR.glob("*.py")) + list(PARETO_DIR.glob("*.py")) + list(fea3d_dir.glob("*.py")))
+    assert len(py_files) == 15, f"Expected 15 python modules, found {len(py_files)}"
     for fp in py_files:
         py_compile.compile(str(fp), doraise=True)
         txt = fp.read_text(encoding="utf-8")
@@ -180,6 +181,7 @@ def test_markdown_local_links_and_images_exist() -> None:
         REPO_ROOT / "docs" / "SAFETY_AND_FMEA.md",
         REPO_ROOT / "docs" / "TOLERANCE_STACKUP_V6P0.md",
         REPO_ROOT / "docs" / "CONTROL_AND_INVERTER_V6P1.md",
+        REPO_ROOT / "docs" / "MULTIPHYSICS_3D_V6P2.md",
         PARETO_DIR / "V5P3_PARETO_NOTE.md",
     ]
     link_re = re.compile(r'src="([^"]+)"|\]\(([^)#]+)\)')
@@ -302,5 +304,72 @@ def test_v6p1_control_luts_efficiency_foc_and_inverter_configs() -> None:
     ):
         fp = REPO_ROOT / rel
         assert fp.is_file() and fp.stat().st_size > 20_000, f"Missing/tiny plot: {fp}"
+
+
+def test_v6p2_multiphysics_and_honest_gates() -> None:
+    mp = _load_json(RESULTS_DIR / "v6p2_multiphysics_results.json")
+    assert mp["release"] == "v6.2"
+    assert mp["external_solvers"]["ccx"] == "NOT INSTALLED"
+    assert mp["external_solvers"]["elmer"] == "NOT INSTALLED"
+
+    # 3D skewed rotor FEA transparency & bulk interior check
+    s3 = mp["structural_3d_skew"]
+    assert s3["n_tets"] > 50_000
+    assert s3["solver_rel_residual"] < 1e-6
+    assert s3["vm_bulk_excl_interface_max_MPa"] < 275.0
+    assert s3["n_tets_gt_275MPa_within_2p5mm_of_interface"] == s3["n_tets_gt_275MPa"]
+
+    # Shrink-fit biaxial resolution: H6/u6 honest flag + H6/r6+key passes SF >= 2.0
+    sf = mp["shrink_fit_resolution"]
+    u6 = [r for r in sf["fits_evaluated"] if r["fit"].startswith("H6/u6")][0]
+    r6 = [r for r in sf["fits_evaluated"] if r["fit"].startswith("H6/r6 + key")][0]
+    assert u6["passes_pure_shrink_SF_2p5_tq_and_2p0_hub"] is False
+    assert r6["passes_with_key_backup_cold_hub_SF2p0"] is True
+    assert r6["SF_cold14_hub"] >= 2.0
+
+    # Rotordynamics: keep v6.0 shaft N_cr1 finding honest & verify v6.3 upgrade path >= 18,252 rpm
+    rot = mp["rotordynamics"]
+    assert rot["N_cr1_bw_1X_crossing_rpm"] < 18_252.0
+    assert rot["passes_1p3x_14040_nominal"] is False
+    assert any(u["passes_1p3x_14040"] and u["mode1_bw_rpm_at_18252"] >= 18_252.0 for u in rot["v6p3_shaft_upgrade_study"])
+
+    # 3D EM end-winding & axial fringing
+    ew = mp["end_winding_3d"]
+    fr = mp["magnetostatic_3d_skew_fringe"]
+    assert 1.0 <= ew["L_ew_neumann_dq_uH"] <= 15.0
+    assert fr["solver_rel_residual"] < 1e-9
+
+    # Cooling hydraulics, 3D stator steady thermal FEA & 1,800 s WLTP
+    hyd = mp["cooling_hydraulics"]
+    assert hyd["passes_dP_lt_50kPa"] is True
+    assert hyd["nominal_design_point"]["dP_kPa"] < 50.0
+    hs = [r["h_jacket_W_m2K"] for r in hyd["layout_4par_2ser"]]
+    assert all(hs[i] < hs[i + 1] for i in range(len(hs) - 1)), f"Non-monotonic h_jacket: {hs}"
+
+    t3 = mp["thermal_3d_stator"]
+    assert t3["passes_cu_hotspot_lt_180C_air"] is True
+    assert max(t3["enclosed_air_h50"]["T_cu_slot_max_C"], t3["enclosed_air_h50"]["T_cu_end_max_C"]) < 180.0
+
+    wl = mp["wltp_1800s_thermal"]
+    assert wl["passes_magnet_lt_150C"] is True
+    assert wl["passes_winding_lt_180C"] is True
+    assert 85.0 <= wl["cycle_motor_only_efficiency_pct"] <= 99.5
+
+    # Monte Carlo N=2,000 LHS with non-zero Br sensitivity (regression guard!)
+    mc = mp["monte_carlo_sensitivity"]
+    assert mc["N_samples"] == 2000
+    assert mc["fem_sensitivities"]["dT_dBr_rel"] > 0.2
+    assert mc["fem_sensitivities"]["dpsi_dBr_rel"] > 0.5
+    assert mc["statistics"]["prob_sf_ge_2p0_pct"] == pytest.approx(100.0)
+
+    # All 3 v6.2 plots exist & are non-empty
+    for rel in (
+        "docs/plots/v6p2_campbell_rotordynamics.png",
+        "docs/plots/v6p2_wltp_thermal_profile.png",
+        "docs/plots/v6p2_monte_carlo_sensitivity.png",
+    ):
+        fp = REPO_ROOT / rel
+        assert fp.is_file() and fp.stat().st_size > 20_000, f"Missing/tiny plot: {fp}"
+
 
 

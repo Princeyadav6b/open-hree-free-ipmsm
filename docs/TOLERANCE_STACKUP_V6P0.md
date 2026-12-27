@@ -71,3 +71,25 @@ Lamé thick-wall concentric-cylinder model (`r_i = 7.0 mm`, `r_b = 22.0 mm`, con
 | **Hollow Rotor Seat** | `EN24` `Ø44.0 / Ø14.0 mm` | Torsional shear `τ` @ `381.07 Nm` | **`23.0 MPa` (`SF = 21.32`)** | `SF >= 3.0` | **PASS** |
 
 *(Update bearing `L10h` once final `8.0:1` helical gearbox tooth reaction vectors and axial thrust forces are frozen.)*
+
+---
+
+## 5. `v6.2` Addendum (`2026-12-27`) — Coupled Biaxial Shrink-Fit Resolution
+
+> Supersedes the preliminary `H6/u6` hoop-only recommendation in Section 2 above. Evaluated in [`simulation/fea_3d/run_3d_structural_modal.py`](../simulation/fea_3d/run_3d_structural_modal.py) (`docs/results_json/v6p2_multiphysics_results.json`) using exact **biaxial von Mises `√(σ_r² − σ_r·σ_t + σ_t²)`** (`σ_r = −p`, `σ_t = p·k_h + 102.01 MPa` FEM centrifugal bore stress @ `14,040 rpm`) on `550 MPa` Indian HS CRNO (`ISO 286-2 Ø40–50 mm` bounds):
+
+- **Hardened pure shrink-fit window (`SF_tq >= 2.5` hot @ `150/80 °C` AND `SF_hub >= 2.0` cold @ `14,040 rpm`):** **`[46.4, 53.7] µm`** (`μ = 0.14`) / **`[45.6, 53.7] µm`** (`μ = 0.16`) — narrower than `IT6+IT6 = 32 µm` and `IT5+IT5 = 22 µm`, so **no standard ISO pure-friction fit passes both simultaneously**.
+
+| ISO 286 Fit (`Ø44`) | Fit Dia (`µm`) | `T_shaft` (°C) | `μ` | `SF_tq` (hot) | Biaxial Hub VM (`20 °C + 14k`) | `SF_hub` | Pure Shrink | With Key Lock |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| `H6 / u6` (old `v6.0`) | `54..86` | `80` | `0.14` | `5.29` | **`393.4 MPa`** | **`1.40`** | **FAIL** | — |
+| `H6 / t6` | `38..70` | `80` | `0.14` | `0.00` | `334.7 MPa` | `1.64` | **FAIL** | — |
+| `H5 / u5` | `59..81` | `80` | `0.14` | `7.12` | `375.0 MPa` | `1.47` | **FAIL** | — |
+| `H5 / t5` (dry) | `43..65` | `80` | `0.16` | `1.42` | `316.4 MPa` | `1.74` | **FAIL** | — |
+| `H6 / s6` | `27..59` | `105` | `0.14` | `0.21` | `294.4 MPa` | `1.87` | **FAIL** | — |
+| **`H6 / r6` + key/pin** | **`18..50`** | `80` | `0.14` | `0.00`* | **`261.6 MPa`** | **`2.10`** | N/A | **PASS** |
+| **`H6 / p6` + key/pin** | **`10..42`** | `80` | `0.14` | `0.00`* | **`232.4 MPa`** | **`2.37`** | N/A | **PASS** |
+
+*(`*` Torque transmitted positively via `DIN 6885` parallel key, dowel/face pins, or axially preloaded tie-bolt end-plates; even at `150/105 °C`, `H6/r6` alone gives `SF_tq = 0.00`, confirming mechanical anti-rotation locking is mandatory.)*
+
+**Updated `v6.2` Production Decision:** Replace `H6/u6` with **`Ø44 H6/r6 (18..50 µm)`** (or `H6/p6`) **+ positive key/face-pin torque lock**. (In `v6.3`, when thickening the hollow shaft to `Ø50–54 mm` for `N_cr1 >= 18,252 rpm`, re-evaluate the hub shrink-fit / keyway stress on the larger bore.)

@@ -1,16 +1,17 @@
-# open-hree-free-ipmsm-210kw (`v6.1` Control + `v6.0` Mechanical + `v5.2.1` Active Core)
+# open-hree-free-ipmsm-210kw (`v6.2` Multiphysics + `v6.1` Control + `v6.0` Mechanical + `v5.2.1` Active Core)
 
-![Release](https://img.shields.io/badge/Release-v6.1-blue)
+![Release](https://img.shields.io/badge/Release-v6.2-blue)
 ![Active Core](https://img.shields.io/badge/Active--Core-v5.2%20Frozen%20(64.91%20kg)-blue)
 ![Packaged Mass](https://img.shields.io/badge/Packaged%20Dry%20Mass-86.52%20kg%20(2.44%20kW%2Fkg)-success)
 ![Peak Eff](https://img.shields.io/badge/Motor--Only%20Peak%20Eff-98.34%25-success)
-![Envelope](https://img.shields.io/badge/Certified%20Envelope-14%2C040%20rpm%20(21%2F21%20Digital)-success)
+![WLTP](https://img.shields.io/badge/WLTP%20Cycle%20Eff-96.91%25%20(Tm%2072.5%C2%B0C)-success)
+![Envelope](https://img.shields.io/badge/Active--Core%20EM%2FStruct-14%2C040%20rpm%20(21%2F21)-success)
+![Rotordynamics](https://img.shields.io/badge/v6.0%20Shaft%20Ncr1-13%2C912%20rpm%20(v6.3%20Action)-orange)
 ![Magnets](https://img.shields.io/badge/HREE-Zero%20Dy%2FTb%20(0%25%20Ce%20NdPrFeB)-success)
-![Extended](https://img.shields.io/badge/18k%20rpm%20Bare%20Steel-SF%201.35%20Pareto%20Wall-orange)
 ![Code License](https://img.shields.io/badge/Code-MIT-lightgrey)
 ![Hardware License](https://img.shields.io/badge/Hardware-CERN--OHL--P--2.0-lightgrey)
 
-Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Traction IPMSM** reference design combining the frozen **`v5.2`** active core (`y129_tw58_s240_L210`, `64.911 kg`), full **`v6.0`** mechanical packaging (**`86.522 kg` dry, `2.44 kW/kg`, `0.000 mm³` interference**), and **`v6.1`** nonlinear FEM `(Id, Iq)` control LUTs, MTPA/FW efficiency map (`98.34%` motor-only peak), runnable `10 kHz` discrete-time FOC simulator, VESC/OpenInverter configs, and closed `−838 A` ASC demagnetization verification (`0.098%` vs `0.90·H_cj`).
+Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Traction IPMSM** reference design combining the frozen **`v5.2`** active core (`y129_tw58_s240_L210`, `64.911 kg`), **`v6.0`** mechanical packaging (**`86.522 kg` dry, `2.44 kW/kg`, `0.000 mm³` interference**), **`v6.1`** nonlinear FEM `(Id, Iq)` control LUTs & `10 kHz` FOC simulator (`98.34%` motor-only peak eff, closed `−838 A` ASC demag check), and **`v6.2`** 3D multiphysics verification (skewed rotor FEA, biaxial shrink-fit resolution, Timoshenko rotordynamics, 3D `L_ew`/fringing, cooling hydraulics, 3D stator thermal FEA, `1,800 s` WLTP, and `N = 2,000` Monte Carlo sensitivity).
 
 > **Release `v5.2.1` Scope Note (`2026-12-27`, Option A):** Re-baselines the headline digital certification envelope to **`14,040 rpm` overspeed** (`8.0:1` gearbox), where all **`21 / 21`** active-core simulation gates pass (`SF = 2.22` bonded / `2.01` split on `550 MPa` steel). Zero solver outputs were modified; the raw `18,000 rpm` `SF = 1.35` bare-steel check remains transparently reported as an extended target / hard Pareto wall (`v5.3`). **2D-FEM + FEMM 4.2 + ADI LTspice verified active-core digital baseline; NOT physical dyno-certified hardware.**
 
@@ -57,6 +58,25 @@ Full engineering guide, IMC PI gains, cold `20 °C` nonlinear `Ψ_pm = 55.682 mW
 ![v6.1 Motor-Only Efficiency Map](control/plots/v6p1_efficiency_map.png)
 
 ![v6.1 FOC Step, FW Ramp & ASC Response](control/plots/v6p1_foc_step_response.png)
+
+---
+
+## `v6.2` 3D Multiphysics, Rotordynamics, WLTP Thermal & Monte Carlo Sensitivity
+
+Full report, `gmsh 5.0.0` + `TetP1` mesh/residual transparency (`ccx`/`ElmerSolver` = `NOT INSTALLED`), and `v6.3` upgrade study in [`docs/MULTIPHYSICS_3D_V6P2.md`](docs/MULTIPHYSICS_3D_V6P2.md).
+
+- **3D Skewed Rotor FEA (`85,365` tets, `res = 9.72×10⁻⁸`):** Bulk interior max **`208.5 MPa`** (`p99.9 = 179.4 MPa`); `2` corner tets at bonded `Z=20 mm` skew step hit `724.7 MPa` (`0.0000%` vol) → **insert mid-stack separator shim**.
+- **Shrink-Fit Resolution (`Ø44 mm` biaxial VM):** `H6/u6` pure shrink flagged at **`393.4 MPa` (`SF = 1.40`)** → updated in [`docs/TOLERANCE_STACKUP_V6P0.md`](docs/TOLERANCE_STACKUP_V6P0.md) (`v6.2` Addendum) to **`H6/r6 (18..50 µm)` + `DIN 6885` key/face-pin torque lock** (**`261.6 MPa`, `SF = 2.10`**).
+- **Rotordynamics Catch (`44`-elem Timoshenko + gyroscopic):** `v6.0` shaft (`Ø44/Ø40`, `310.5 mm` span) gives **`N_cr1 = 13,912 rpm`** (`0.99× 14,040 rpm` — **FAIL** `< 18,252 rpm`!). **`v6.3` fix proved:** `Ø50/Ø45` + `280 mm` span → **`18,826 rpm` (`1.34×`)** or `Ø54/Ø50` + `260 mm` span → **`22,123 rpm` (`1.58×`)**.
+- **3D End-Winding & Fringing:** Neumann `L_ew = 3.02 µH` (`+3.51% L_d`, `+1.70% L_q`, `op5 V_pk: 229.9 → 234.5 V`) · axial fringing `+1.37%` (`15,306` tets, `res = 8.41×10⁻¹⁵`).
+- **Hydraulics, 3D Thermal & WLTP:** `10 L/min` `4-par×2-ser` glycol **`ΔP = 0.80 kPa`** (`h = 1,115 W/m²K`) · 3D `100 kW` stator+EW FEA **`91.1 °C`** end-Cu (air `h=50`, incl. contact R) · `1,800 s` WLTP **`η_cyc = 96.91%`**, `Tw = 68.4 °C`, **`Tm = 72.5 °C`**.
+- **Monte Carlo (`N = 2,000` LHS, direct FEM slopes):** Torque `P5/50/95 = 376.9 / 381.1 / 385.3 Nm` · **`P(SF_14k >= 2.00) = 100.00%`** (`P5 = 2.19`) · Cold `20 °C` UCG `P95 = 580.5 V` (`3σ = 591.6 V` → `>= 750 V` SiC required).
+
+![v6.2 Campbell Rotordynamics Diagram](docs/plots/v6p2_campbell_rotordynamics.png)
+
+![v6.2 1,800 s WLTP Thermal Profile](docs/plots/v6p2_wltp_thermal_profile.png)
+
+![v6.2 Monte Carlo Sensitivity](docs/plots/v6p2_monte_carlo_sensitivity.png)
 
 ---
 
@@ -123,10 +143,12 @@ Derived directly from [`docs/results_json/v5p2_final_audit_matrix.json`](docs/re
 
 ```text
 open-hree-free-ipmsm-210kw/
-├── bom/                        # Structured BOM (bom_v5p2.csv, bom_v5p2.json; prices TBD_QUOTE)
-├── cad/                        # v5p2_ipmsm.step, v5p2_rotor.stl, v5p2_cad_report.json
+├── bom/                        # Active-core v5.2 & complete v6.0 BOMs (TBD_QUOTE)
+├── cad/                        # v5p2_ipmsm.step, v6p0 packaging STEP/STL, drawings/*.dxf & PNG
+├── control/                    # v6.1 dq LUTs (.json/.csv), MTPA/FW, 10 kHz FOC, VESC/OpenInverter
 ├── simulation/
 │   ├── python_fem/             # Self-contained v5.2 P2 FEM, structural, thermal, CAD & runner scripts
+│   ├── fea_3d/                 # v6.2 gmsh 3D TetP1 elasticity/EM/thermal, rotordynamics, WLTP & MC
 │   ├── femm42/                 # v5p2_ipmsm.fem, v5p2_femm_run.lua, femm_v5p2_results.json
 │   └── ltspice/                # inverter_v5p2.cir, v5p2_spice_results.json
 ├── pareto_study_v5p3/          # v5p3_screen.py, V5P3_PARETO_NOTE.md, JSON & Pareto plot
@@ -134,9 +156,12 @@ open-hree-free-ipmsm-210kw/
 ├── .github/workflows/ci.yml    # GitHub Actions CI (Ubuntu + Python 3.11)
 ├── docs/
 │   ├── V5P2_FINAL_AUDIT.md     # Complete 21-gate numerical audit report (v5.2.1 scope)
-│   ├── SAFETY_AND_FMEA.md      # DFMEA, UCG back-EMF @ 14,040 rpm & HV safety requirements
-│   ├── plots/                  # 5 publication plots (*_v5p2.png)
-│   └── results_json/           # Raw solver JSON outputs (EM, demag, structural, thermal, matrix)
+│   ├── SAFETY_AND_FMEA.md      # DFMEA, nonlinear UCG @ 14,040 rpm, closed -838 A ASC & FM-09
+│   ├── TOLERANCE_STACKUP_V6P0.md # v6.0 stack-up + v6.2 biaxial shrink-fit addendum
+│   ├── CONTROL_AND_INVERTER_V6P1.md # v6.1 control, efficiency map & FOC documentation
+│   ├── MULTIPHYSICS_3D_V6P2.md # v6.2 3D multiphysics, rotordynamics, WLTP & Monte Carlo
+│   ├── plots/                  # v5.2 & v6.2 publication plots
+│   └── results_json/           # Raw solver JSON outputs (incl. v6p2_multiphysics_results.json)
 ├── media/                      # Studio rotor showcase render
 ├── BOM_AND_MANUFACTURING.md    # Mass breakdown, materials, winding & prototype build notes
 ├── CITATION.cff                # Machine-readable academic/engineering citation

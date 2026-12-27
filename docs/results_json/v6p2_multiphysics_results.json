@@ -1,0 +1,786 @@
+{
+  "release": "v6.2",
+  "external_solvers": {
+    "ccx": "NOT INSTALLED",
+    "elmer": "NOT INSTALLED"
+  },
+  "structural_3d_skew": {
+    "backend": "gmsh 5.0.0 3D Delaunay tetrahedra + vectorized TetP1 elasticity + Jacobi-PCG (ccx/Elmer NOT INSTALLED)",
+    "rpm": 14040.0,
+    "representative_axial_mm": 40.0,
+    "skew_angle_mech_deg": 3.75,
+    "bc_assumption": "Roller u_theta=0 on Step 1 (+-22.5 deg) & Step 2 (+-22.5+3.75 deg); bonded conformal interface at Z=20 mm (upper-bound lamination bond assumption, isotropic E=200 GPa); u_z=0 anchor at Z=0 bore ring.",
+    "n_nodes": 22011,
+    "n_tets": 85365,
+    "n_dof_total": 66033,
+    "n_dof_reduced": 64657,
+    "cg_info": 0,
+    "solver_rel_residual": 9.717065555988082e-08,
+    "vm_max_MPa": 724.6658847323949,
+    "vm_p999_MPa": 179.4415838447666,
+    "vm_p99_MPa": 157.98448511614572,
+    "vm_bulk_excl_interface_max_MPa": 208.5002392407115,
+    "vm_bulk_excl_interface_p999_MPa": 173.0692588494447,
+    "peak_xyz_mm": [
+      59.57874315922366,
+      -2.153142673803577,
+      19.88888888888889
+    ],
+    "bulk_peak_xyz_mm": [
+      65.55883109721843,
+      14.947337938302962,
+      38.085411923040596
+    ],
+    "n_tets_gt_275MPa": 2,
+    "n_tets_gt_275MPa_within_2p5mm_of_interface": 2,
+    "volume_frac_gt_275MPa_pct": 6.386427749974595e-06,
+    "skew_interface_vm_max_MPa": 724.6658847323949,
+    "skew_interface_vm_p99_MPa": 163.0726849282803,
+    "skew_interface_sigma_zz_max_abs_MPa": 235.93370742099,
+    "skew_interface_tau_rz_max_abs_MPa": 51.68288733046067,
+    "max_outer_radial_growth_mm": 0.016501616088438625,
+    "ratio_3d_bulk_max_vs_2d_bonded_247p6": 0.8420849727007734,
+    "ratio_3d_p999_vs_2d_bonded_247p6": 0.7247236827333061,
+    "ratio_3d_max_vs_2d_bonded_247p6": 2.9267604391453754,
+    "ratio_3d_max_vs_2d_split_273p9": 2.645731598146751,
+    "singularity_note": "In real 0.27 mm CRNO stacks with insulating varnish, adjacent laminations at the 3.75 deg step cannot sustain 236 MPa isotropic axial tension (sigma_zz); an axial separator shim/spacer plate should sit at the step midplane.",
+    "runtime_s": 6.612276315689087
+  },
+  "shrink_fit_resolution": {
+    "fem_hub_centrifugal_only_14040rpm_MPa": 102.00826187923249,
+    "du_cent_14k_dia_um": 5.527933536930355,
+    "du_therm_150_vs_80_dia_um": 34.099999999999994,
+    "d_min_required_mu0p14_SF2p5_um": 46.42574494444254,
+    "d_min_required_mu0p16_SF2p5_um": 45.57601851850352,
+    "d_max_allowed_biaxial_vm275_um": 53.68348014892035,
+    "fits_evaluated": [
+      {
+        "fit": "H6/u6 (ISO 286: 54..86 um, mu=0.14)",
+        "d_min_um": 54.0,
+        "d_max_um": 86.0,
+        "mu": 0.14,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 80.0,
+        "positive_key_backup": false,
+        "p_hot_min_MPa": 22.527888603055896,
+        "T_cap_hot_Nm": 2014.1557493501953,
+        "SF_hot_torque": 5.285549128057313,
+        "p_cold14_max_MPa": 126.1381412057945,
+        "hub_sig_r_MPa": -126.1381412057945,
+        "hub_sig_theta_MPa": 314.8509801751808,
+        "hub_vm_cold14_MPa": 393.3912655108713,
+        "SF_cold14_hub": 1.3980991654345738,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": false
+      },
+      {
+        "fit": "H6/t6 (ISO 286: 38..70 um, mu=0.14)",
+        "d_min_um": 38.0,
+        "d_max_um": 70.0,
+        "mu": 0.14,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 80.0,
+        "positive_key_backup": false,
+        "p_hot_min_MPa": -2.5517489407235128,
+        "T_cap_hot_Nm": 0.0,
+        "SF_hot_torque": 0.0,
+        "p_cold14_max_MPa": 101.05850366201511,
+        "hub_sig_r_MPa": -101.05850366201511,
+        "hub_sig_theta_MPa": 272.5321527557554,
+        "hub_vm_cold14_MPa": 334.70626974315303,
+        "SF_cold14_hub": 1.6432318415249858,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": false
+      },
+      {
+        "fit": "H6/s6 (ISO 286: 27..59 um, mu=0.14)",
+        "d_min_um": 27.0,
+        "d_max_um": 59.0,
+        "mu": 0.14,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 80.0,
+        "positive_key_backup": false,
+        "p_hot_min_MPa": -19.793999752071834,
+        "T_cap_hot_Nm": 0.0,
+        "SF_hot_torque": 0.0,
+        "p_cold14_max_MPa": 83.81625285066677,
+        "hub_sig_r_MPa": -83.81625285066677,
+        "hub_sig_theta_MPa": 243.43795890490048,
+        "hub_vm_cold14_MPa": 294.43379832270324,
+        "SF_cold14_hub": 1.8679920686184026,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": false
+      },
+      {
+        "fit": "H6/r6 + key/pin (ISO 286: 18..50 um)",
+        "d_min_um": 18.0,
+        "d_max_um": 50.0,
+        "mu": 0.14,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 80.0,
+        "positive_key_backup": true,
+        "p_hot_min_MPa": -33.90129587044774,
+        "T_cap_hot_Nm": 0.0,
+        "SF_hot_torque": 0.0,
+        "p_cold14_max_MPa": 69.70895673229086,
+        "hub_sig_r_MPa": -69.70895673229086,
+        "hub_sig_theta_MPa": 219.63361848147372,
+        "hub_vm_cold14_MPa": 261.55055997579416,
+        "SF_cold14_hub": 2.102843901580257,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": true
+      },
+      {
+        "fit": "H6/p6 + key/pin (ISO 286: 10..42 um)",
+        "d_min_um": 10.0,
+        "d_max_um": 42.0,
+        "mu": 0.14,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 80.0,
+        "positive_key_backup": true,
+        "p_hot_min_MPa": -46.44111464233744,
+        "T_cap_hot_Nm": 0.0,
+        "SF_hot_torque": 0.0,
+        "p_cold14_max_MPa": 57.169137960401166,
+        "hub_sig_r_MPa": -57.169137960401166,
+        "hub_sig_theta_MPa": 198.47420477176104,
+        "hub_vm_cold14_MPa": 232.39388866554998,
+        "SF_cold14_hub": 2.3666715297816343,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": true
+      },
+      {
+        "fit": "H5/u5 (ISO 286: 59..81 um, mu=0.14)",
+        "d_min_um": 59.0,
+        "d_max_um": 81.0,
+        "mu": 0.14,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 80.0,
+        "positive_key_backup": false,
+        "p_hot_min_MPa": 30.365275335486956,
+        "T_cap_hot_Nm": 2714.8746593711567,
+        "SF_hot_torque": 7.124376252061721,
+        "p_cold14_max_MPa": 118.30075447336343,
+        "hub_sig_r_MPa": -118.30075447336343,
+        "hub_sig_theta_MPa": 301.62634660661035,
+        "hub_vm_cold14_MPa": 375.04152549927625,
+        "SF_cold14_hub": 1.4665042738075718,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": false
+      },
+      {
+        "fit": "H5/t5_dry (ISO 286: 43..65 um, mu=0.16)",
+        "d_min_um": 43.0,
+        "d_max_um": 65.0,
+        "mu": 0.16,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 80.0,
+        "positive_key_backup": false,
+        "p_hot_min_MPa": 5.285637791707547,
+        "T_cap_hot_Nm": 540.0847397760906,
+        "SF_hot_torque": 1.4172908059972713,
+        "p_cold14_max_MPa": 93.22111692958404,
+        "hub_sig_r_MPa": -93.22111692958404,
+        "hub_sig_theta_MPa": 259.307519187185,
+        "hub_vm_cold14_MPa": 316.3913758550957,
+        "SF_cold14_hub": 1.7383533243077234,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": false
+      },
+      {
+        "fit": "H6/s6_Tsh105C (27..59 um, 150/105 C)",
+        "d_min_um": 27.0,
+        "d_max_um": 59.0,
+        "mu": 0.14,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 105.0,
+        "positive_key_backup": false,
+        "p_hot_min_MPa": 0.8967012215461633,
+        "T_cap_hot_Nm": 80.17155769234193,
+        "SF_hot_torque": 0.21038626580514663,
+        "p_cold14_max_MPa": 83.81625285066677,
+        "hub_sig_r_MPa": -83.81625285066677,
+        "hub_sig_theta_MPa": 243.43795890490048,
+        "hub_vm_cold14_MPa": 294.43379832270324,
+        "SF_cold14_hub": 1.8679920686184026,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": false
+      },
+      {
+        "fit": "H6/r6_Tsh105C (18..50 um, 150/105 C)",
+        "d_min_um": 18.0,
+        "d_max_um": 50.0,
+        "mu": 0.14,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 105.0,
+        "positive_key_backup": false,
+        "p_hot_min_MPa": -13.210594896829743,
+        "T_cap_hot_Nm": 0.0,
+        "SF_hot_torque": 0.0,
+        "p_cold14_max_MPa": 69.70895673229086,
+        "hub_sig_r_MPa": -69.70895673229086,
+        "hub_sig_theta_MPa": 219.63361848147372,
+        "hub_vm_cold14_MPa": 261.55055997579416,
+        "SF_cold14_hub": 2.102843901580257,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": false
+      },
+      {
+        "fit": "H6/p6_Tsh115C (10..42 um, 150/115 C)",
+        "d_min_um": 10.0,
+        "d_max_um": 42.0,
+        "mu": 0.14,
+        "T_rotor_hot_C": 150.0,
+        "T_shaft_hot_C": 115.0,
+        "positive_key_backup": false,
+        "p_hot_min_MPa": -17.47413327927225,
+        "T_cap_hot_Nm": 0.0,
+        "SF_hot_torque": 0.0,
+        "p_cold14_max_MPa": 57.169137960401166,
+        "hub_sig_r_MPa": -57.169137960401166,
+        "hub_sig_theta_MPa": 198.47420477176104,
+        "hub_vm_cold14_MPa": 232.39388866554998,
+        "SF_cold14_hub": 2.3666715297816343,
+        "passes_pure_shrink_SF_2p5_tq_and_2p0_hub": false,
+        "passes_with_key_backup_cold_hub_SF2p0": false
+      }
+    ],
+    "selected_recommendation": "Under conservative 150 C rotor / 80 C shaft, the pure shrink-fit window (mu=0.14) is [46.4, 53.7] um \u2014 too narrow for IT6+IT6 = 32 um (or even IT5+IT5 = 22 um). Recommended production solution: ISO 286 H6/r6 (18..50 um) or H6/p6 (10..42 um) locating shrink fit (cold biaxial hub VM <= 261.6 MPa, SF >= 2.10!) paired with a mandatory positive torque lock (DIN 6885 key / face-pin or axial tie-bolt friction end-plates). Even at 150/105 C, H6/r6 still loses pure-friction grip (SF_tq = 0.00), so positive anti-rotation locking is required."
+  },
+  "rotordynamics": {
+    "backend": "2-node Timoshenko beam-FEM (44 elems, exact Cowper shear + annular Jp/Jd + gyroscopic state-space eigensolve)",
+    "rotor_core_mass_kg": 24.877206081296173,
+    "Jp_rotor_kg_m2": 0.07786565503445703,
+    "nominal_k_brg_N_per_m": 150000000.0,
+    "N_cr1_bw_1X_crossing_rpm": 13911.962196230888,
+    "margin_ratio_vs_14040": 0.9908804983070433,
+    "passes_1p3x_14040_nominal": false,
+    "torsional_mode1_fixed_spline_Hz": 204.84623801346626,
+    "torsional_mode1_free_free_Hz": 657.3763876076206,
+    "bearing_stiffness_sweep": [
+      {
+        "k_brg_N_per_m": 50000000.0,
+        "mode1_bw_rpm_at_0": 12139.939361699522,
+        "mode1_bw_rpm_at_14k": 11887.286226625869,
+        "mode1_fw_rpm_at_14k": 12374.868020766777,
+        "mode2_bw_rpm_at_14k": 27985.62122318202,
+        "mode2_fw_rpm_at_14k": 33804.65753278846,
+        "mode3_bw_rpm_at_14k": 50264.78201781957,
+        "mode3_fw_rpm_at_14k": 60716.75674075159,
+        "passes_1p3x_14040": false
+      },
+      {
+        "k_brg_N_per_m": 100000000.0,
+        "mode1_bw_rpm_at_0": 13743.196406494395,
+        "mode1_bw_rpm_at_14k": 13323.79646999992,
+        "mode1_fw_rpm_at_14k": 14144.199213531927,
+        "mode2_bw_rpm_at_14k": 36560.156128255665,
+        "mode2_fw_rpm_at_14k": 42431.80127010913,
+        "mode3_bw_rpm_at_14k": 61298.78530252958,
+        "mode3_fw_rpm_at_14k": 72088.8115423995,
+        "passes_1p3x_14040": false
+      },
+      {
+        "k_brg_N_per_m": 150000000.0,
+        "mode1_bw_rpm_at_0": 14415.05617175082,
+        "mode1_bw_rpm_at_14k": 13907.276457009615,
+        "mode1_fw_rpm_at_14k": 14908.306264585459,
+        "mode2_bw_rpm_at_14k": 41143.231113500486,
+        "mode2_fw_rpm_at_14k": 47095.84888279641,
+        "mode3_bw_rpm_at_14k": 69203.03673758674,
+        "mode3_fw_rpm_at_14k": 80451.26605675694,
+        "passes_1p3x_14040": false
+      },
+      {
+        "k_brg_N_per_m": 200000000.0,
+        "mode1_bw_rpm_at_0": 14783.633895199628,
+        "mode1_bw_rpm_at_14k": 14222.463287368995,
+        "mode1_fw_rpm_at_14k": 15334.053030315217,
+        "mode2_bw_rpm_at_14k": 43914.12597680329,
+        "mode2_fw_rpm_at_14k": 49948.75410214075,
+        "mode3_bw_rpm_at_14k": 75019.53870607879,
+        "mode3_fw_rpm_at_14k": 86716.77685333615,
+        "passes_1p3x_14040": false
+      },
+      {
+        "k_brg_N_per_m": 300000000.0,
+        "mode1_bw_rpm_at_0": 15176.363727452273,
+        "mode1_bw_rpm_at_14k": 14554.420464802108,
+        "mode1_fw_rpm_at_14k": 15793.178984132983,
+        "mode2_bw_rpm_at_14k": 47006.428325064844,
+        "mode2_fw_rpm_at_14k": 53174.90942404857,
+        "mode3_bw_rpm_at_14k": 82681.7142132306,
+        "mode3_fw_rpm_at_14k": 95052.32963908293,
+        "passes_1p3x_14040": false
+      }
+    ],
+    "v6p3_shaft_upgrade_study": [
+      {
+        "config": "v6.0 baseline (\u00d844 core, \u00d840 brg, 310.5 mm span)",
+        "d_core_mm": 44.0,
+        "d_brg_mm": 40.0,
+        "bearing_span_mm": 310.5,
+        "mode1_bw_rpm_at_18252": 13707.548911137053,
+        "margin_vs_14040": 0.9763211475168841,
+        "passes_1p3x_14040": false
+      },
+      {
+        "config": "Compact span (\u00d844 core, \u00d840 brg, 260 mm span)",
+        "d_core_mm": 44.0,
+        "d_brg_mm": 40.0,
+        "bearing_span_mm": 260.0,
+        "mode1_bw_rpm_at_18252": 17278.62964228381,
+        "margin_vs_14040": 1.2306716269432914,
+        "passes_1p3x_14040": false
+      },
+      {
+        "config": "Thicker shaft \u00d850/\u00d845 + 280 mm span",
+        "d_core_mm": 50.0,
+        "d_brg_mm": 45.0,
+        "bearing_span_mm": 280.0,
+        "mode1_bw_rpm_at_18252": 18826.33689770601,
+        "margin_vs_14040": 1.340907186446297,
+        "passes_1p3x_14040": true
+      },
+      {
+        "config": "Thicker shaft \u00d854/\u00d850 + 280 mm span",
+        "d_core_mm": 54.0,
+        "d_brg_mm": 50.0,
+        "bearing_span_mm": 280.0,
+        "mode1_bw_rpm_at_18252": 20569.364042369754,
+        "margin_vs_14040": 1.4650544189722048,
+        "passes_1p3x_14040": true
+      },
+      {
+        "config": "Thicker shaft \u00d854/\u00d850 + 260 mm span",
+        "d_core_mm": 54.0,
+        "d_brg_mm": 50.0,
+        "bearing_span_mm": 260.0,
+        "mode1_bw_rpm_at_18252": 22122.91967819082,
+        "margin_vs_14040": 1.575706529785671,
+        "passes_1p3x_14040": true
+      }
+    ],
+    "campbell_rpms": [
+      0.0,
+      1500.0,
+      3000.0,
+      4500.0,
+      6000.0,
+      7500.0,
+      9000.0,
+      10500.0,
+      12000.0,
+      13500.0,
+      15000.0,
+      16500.0,
+      18000.0
+    ],
+    "campbell_modes_cpm": [
+      [
+        14415.05617175082,
+        14415.056172500914,
+        44079.963653407234,
+        44079.96365368442,
+        74659.63623969936,
+        74659.63623974677
+      ],
+      [
+        14361.433923477876,
+        14468.511848840173,
+        43761.662803236744,
+        44399.1730947129,
+        74058.56096374227,
+        75264.57474989335
+      ],
+      [
+        14307.64967239061,
+        14521.796481905514,
+        43444.3239942023,
+        44719.23696276236,
+        73461.49489632774,
+        75873.22506338381
+      ],
+      [
+        14253.708090222071,
+        14574.905705064268,
+        43127.9999092609,
+        45040.10043516578,
+        72868.57845292693,
+        76485.43040819888
+      ],
+      [
+        14199.613945029703,
+        14627.835255676753,
+        42812.74241141883,
+        45361.708087554805,
+        72279.94640214904,
+        77101.02880118688
+      ],
+      [
+        14145.372100123364,
+        14680.580977079748,
+        42498.60249398833,
+        45684.00395202408,
+        71695.72779139859,
+        77719.85319127931
+      ],
+      [
+        14090.9875122167,
+        14733.138819989053,
+        42185.630232117466,
+        46006.931576070754,
+        71116.04588660304,
+        78341.73161675796
+      ],
+      [
+        14036.46522821573,
+        14785.504842993687,
+        41873.87473663179,
+        46330.43408290194,
+        70541.01812464767,
+        78966.48737549341
+      ],
+      [
+        13981.810383305196,
+        14837.675214155523,
+        41563.384109808976,
+        46654.454232135875,
+        69970.75608011721,
+        79593.9392082807
+      ],
+      [
+        13927.028197991758,
+        14889.646211305599,
+        41254.20540383301,
+        46978.93448171297,
+        69405.36544467212,
+        80223.90149584462
+      ],
+      [
+        13872.123975157156,
+        14941.414223097727,
+        40946.384581058184,
+        47303.817049597696,
+        68844.94601921542,
+        80856.18446718542
+      ],
+      [
+        13817.103097451158,
+        14992.975749444366,
+        40639.96647719166,
+        47629.04397644594,
+        68289.59171875086,
+        81490.59442107558
+      ],
+      [
+        13761.971023660706,
+        15044.327401533208,
+        40334.994766350654,
+        47954.557187952996,
+        67739.39058905987,
+        82126.9339583521
+      ]
+    ]
+  },
+  "end_winding_3d": {
+    "winding": "48s/8p, 5/6 pitch (5-slot span), N_coil=3, a=4 paths, N_series=12",
+    "R_ew_mean_mm": 91.5,
+    "w_coil_pitch_mm": 59.886609959055434,
+    "l_ew_axial_mm": 30.0,
+    "n_filaments_1end": 768,
+    "L_ew_pyrhonen_uH": 4.882214143641059,
+    "L_ew_neumann_self_uH": 2.2340089832407792,
+    "L_ew_neumann_mutual_uH": -0.7813259496938579,
+    "L_ew_neumann_dq_uH": 3.0153349329346373,
+    "end_winding_resistance_fraction_pct": 28.75866069586106,
+    "Ld_app_op5_2D_uH": 86.02026448686473,
+    "Lq_app_op5_2D_uH": 177.07768540081258,
+    "shift_Ld_app_op5_pct": 3.5053774257984034,
+    "shift_Lq_app_op5_pct": 1.7028316843590279,
+    "shift_Ld_oc_pct": 2.716115004144963,
+    "shift_Lq_oc_pct": 1.1161788696200223,
+    "op5_Vpk_2D_V": 229.85926921586457,
+    "op5_Vpk_with_Lew_V": 234.46010241949128,
+    "base_speed_shift_pct": -1.9623096450734234,
+    "fw_14040rpm_power_shift_est_pct": -3.3866621358019433,
+    "runtime_s": 0.11543536186218262
+  },
+  "magnetostatic_3d_skew_fringe": {
+    "backend": "gmsh 5.0.0 3D Delaunay tetrahedra + TetP1 magnetic scalar potential (direct spsolve)",
+    "n_nodes": 3437,
+    "n_tets": 15306,
+    "solver_rel_residual": 8.405845357739414e-15,
+    "effective_fringing_extra_mm_per_end": 1.4387597274931554,
+    "axial_fringing_factor_210mm_stack": 1.013702473595173,
+    "axial_fringing_delta_pct": 1.370247359517296,
+    "skew_2step_3p75deg_fundamental_factor": 0.9914448613738104,
+    "v5p2_2d_multislice_avg_ratio": 1.0,
+    "v5p2_ripple_unskewed_pct": 32.6954122708163,
+    "v5p2_ripple_skewed_pct": 2.2333414232173205,
+    "v5p2_ripple_attenuation_ratio": 0.06830748622218126,
+    "note": "Exact 2-step 3.75 deg skew cancels the 12th electrical slot harmonic while preserving cos(7.5 deg)=0.9914 of the fundamental; end-fringing slightly adds +~0.5\u20131.5% effective stack length, partly offsetting skew factor.",
+    "runtime_s": 0.3502523899078369
+  },
+  "cooling_hydraulics": {
+    "fluid": "50/50 water-glycol @ 65 C inlet (rho=1040, mu=1.05e-3, k=0.405, cp=3520, Pr=9.13)",
+    "geometry": "8 x (18 x 6 mm), Dh=9.0 mm, L_ring=0.8005 m, A_inner_wall=0.192 m^2",
+    "layout_4par_2ser": [
+      {
+        "flow_lpm": 6.0,
+        "v_m_s": 0.2314814814814815,
+        "Re": 2063.4920634920636,
+        "Nu": 4.44,
+        "h_jacket_W_m2K": 199.80000000000004,
+        "dP_kPa": 0.27084939585173856,
+        "dT_100kW_K": 5.061735139860139,
+        "dT_210kW_K": 12.61909965034965
+      },
+      {
+        "flow_lpm": 8.0,
+        "v_m_s": 0.308641975308642,
+        "Re": 2751.322751322752,
+        "Nu": 12.494769087301666,
+        "h_jacket_W_m2K": 562.2646089285751,
+        "dP_kPa": 0.47506374385361283,
+        "dT_100kW_K": 3.796301354895105,
+        "dT_210kW_K": 9.46432473776224
+      },
+      {
+        "flow_lpm": 10.0,
+        "v_m_s": 0.38580246913580246,
+        "Re": 3439.153439153439,
+        "Nu": 24.770501576741452,
+        "h_jacket_W_m2K": 1114.6725709533655,
+        "dP_kPa": 0.8011765195002538,
+        "dT_100kW_K": 3.0370410839160837,
+        "dT_210kW_K": 7.571459790209791
+      },
+      {
+        "flow_lpm": 12.0,
+        "v_m_s": 0.462962962962963,
+        "Re": 4126.984126984127,
+        "Nu": 36.026412163597115,
+        "h_jacket_W_m2K": 1621.1885473618704,
+        "dP_kPa": 1.2146424062391914,
+        "dT_100kW_K": 2.5308675699300696,
+        "dT_210kW_K": 6.309549825174825
+      },
+      {
+        "flow_lpm": 14.0,
+        "v_m_s": 0.5401234567901235,
+        "Re": 4814.814814814816,
+        "Nu": 42.63409609908254,
+        "h_jacket_W_m2K": 1918.5343244587145,
+        "dP_kPa": 1.6006008747338565,
+        "dT_100kW_K": 2.1693150599400597,
+        "dT_210kW_K": 5.4081855644355645
+      }
+    ],
+    "layout_1ser_8pass": [
+      {
+        "flow_lpm": 6.0,
+        "v_m_s": 0.925925925925926,
+        "Re": 8253.968253968254,
+        "Nu": 73.23037348124281,
+        "h_jacket_W_m2K": 3295.3668066559267,
+        "dP_kPa": 17.678546151625163,
+        "dT_100kW_K": 5.061735139860139,
+        "dT_210kW_K": 12.61909965034965
+      },
+      {
+        "flow_lpm": 8.0,
+        "v_m_s": 1.234567901234568,
+        "Re": 11005.291005291008,
+        "Nu": 95.92847541711271,
+        "h_jacket_W_m2K": 4316.781393770072,
+        "dP_kPa": 29.966313976900743,
+        "dT_100kW_K": 3.796301354895105,
+        "dT_210kW_K": 9.46432473776224
+      },
+      {
+        "flow_lpm": 10.0,
+        "v_m_s": 1.5432098765432098,
+        "Re": 13756.613756613757,
+        "Nu": 117.65013821762854,
+        "h_jacket_W_m2K": 5294.256219793285,
+        "dP_kPa": 45.2293815621394,
+        "dT_100kW_K": 3.0370410839160837,
+        "dT_210kW_K": 7.571459790209791
+      },
+      {
+        "flow_lpm": 12.0,
+        "v_m_s": 1.851851851851852,
+        "Re": 16507.93650793651,
+        "Nu": 138.65886685264942,
+        "h_jacket_W_m2K": 6239.649008369225,
+        "dP_kPa": 63.403421273100435,
+        "dT_100kW_K": 2.5308675699300696,
+        "dT_210kW_K": 6.309549825174825
+      },
+      {
+        "flow_lpm": 14.0,
+        "v_m_s": 2.160493827160494,
+        "Re": 19259.259259259263,
+        "Nu": 159.1120488569444,
+        "h_jacket_W_m2K": 7160.042198562499,
+        "dP_kPa": 84.43919489982866,
+        "dT_100kW_K": 2.1693150599400597,
+        "dT_210kW_K": 5.4081855644355645
+      }
+    ],
+    "nominal_design_point": {
+      "layout": "4-parallel x 2-series",
+      "flow_lpm": 10.0,
+      "v_m_s": 0.38580246913580246,
+      "Re": 3439.153439153439,
+      "Nu": 24.770501576741452,
+      "h_jacket_W_m2K": 1114.6725709533655,
+      "dP_kPa": 0.8011765195002538,
+      "dT_100kW_K": 3.0370410839160837,
+      "dT_210kW_K": 7.571459790209791
+    },
+    "passes_dP_lt_50kPa": true
+  },
+  "thermal_3d_stator": {
+    "backend": "gmsh 5.0.0 3D Delaunay tetrahedra + anisotropic TetP1 conduction (direct spsolve)",
+    "n_nodes": 1666,
+    "n_tets": 5831,
+    "h_jacket_applied_W_m2K": 1114.6725709533655,
+    "conductivities_W_mK": {
+      "cu_slot_equiv": [
+        1.45,
+        250.0
+      ],
+      "cu_end_potted": [
+        2.5,
+        180.0
+      ],
+      "stator_fe": [
+        28.0,
+        1.5
+      ],
+      "al6061": 167.0
+    },
+    "enclosed_air_h50": {
+      "h_end_W_m2K": 50.0,
+      "h_jacket_eff_incl_contact_W_m2K": 812.70566617292,
+      "solver_rel_residual": 1.5716893537099255e-13,
+      "T_cu_slot_max_C": 90.36921739632837,
+      "T_cu_slot_mean_C": 85.88187415382035,
+      "T_cu_end_max_C": 91.14591289779194,
+      "T_cu_end_mean_C": 88.69805754799387,
+      "T_stator_fe_mean_C": 83.13812695535637,
+      "T_housing_mean_C": 75.71740951970453
+    },
+    "oil_spray_h350": {
+      "h_end_W_m2K": 350.0,
+      "h_jacket_eff_incl_contact_W_m2K": 812.70566617292,
+      "solver_rel_residual": 1.4644465565778128e-13,
+      "T_cu_slot_max_C": 83.96276489062795,
+      "T_cu_slot_mean_C": 81.42140065094888,
+      "T_cu_end_max_C": 82.38308212414574,
+      "T_cu_end_mean_C": 80.13687588925555,
+      "T_stator_fe_mean_C": 79.22196841924296,
+      "T_housing_mean_C": 73.27464432306567
+    },
+    "passes_cu_hotspot_lt_180C_air": true,
+    "runtime_s": 0.22438335418701172
+  },
+  "wltp_1800s_thermal": {
+    "profile_note": "Representative synthetic WLTP Class-3b envelope (Low 589s/56.5, Med 433s/76.6, High 455s/97.4, ExHigh 323s/131.3 km/h); no official CSV bundled offline.",
+    "vehicle": {
+      "mass_kg": 1850.0,
+      "CdA_m2": 0.65,
+      "Crr": 0.009,
+      "R_tire_m": 0.365,
+      "gear_ratio": 8.0,
+      "eta_gb": 0.97
+    },
+    "distance_km": 23.80389962865386,
+    "avg_speed_kmh": 47.58136516554908,
+    "max_speed_kmh": 131.2025922729066,
+    "drive_energy_kWh": 3.8503849248937887,
+    "regen_energy_kWh": 1.2063351884716438,
+    "motor_loss_energy_kWh": 0.15535801878069033,
+    "cycle_motor_only_efficiency_pct": 96.90523749569888,
+    "max_T_winding_C": 68.44933509825844,
+    "max_T_stator_fe_C": 67.47609269566968,
+    "max_T_rotor_magnet_C": 72.45405519591576,
+    "magnet_margin_to_150C_K": 77.54594480408424,
+    "passes_magnet_lt_150C": true,
+    "passes_winding_lt_180C": true
+  },
+  "monte_carlo_sensitivity": {
+    "N_samples": 2000,
+    "sampling": "Latin Hypercube (scipy.stats.qmc.LatinHypercube, seed=2026), +-3 sigma truncated normal",
+    "tolerances_3sigma": {
+      "Br_pct": 2.5,
+      "airgap_mm": 0.0317,
+      "k_stk": 0.01,
+      "cu_fill": 0.02,
+      "steel_yield_MPa": 15.0,
+      "rib_inter_mm": 0.05
+    },
+    "fem_sensitivities": {
+      "dT_dg_Nm_per_mm": -114.20788246470661,
+      "dpsi_dg_pct_per_mm": -24.137833625671767,
+      "dT_dBr_rel": 0.5957485191675612,
+      "dpsi_dBr_rel": 1.6650539951604904,
+      "dT_drib_Nm_per_mm": -24.75060219613652,
+      "dVM_drib_MPa_per_mm": -23.766906385943685
+    },
+    "statistics": {
+      "peak_torque_Nm": {
+        "mean": 381.06842290523645,
+        "std": 2.5895536528868606,
+        "p05": 376.8997757486669,
+        "p50": 381.054022890559,
+        "p95": 385.30404877317164,
+        "mu_minus_3sig": 373.29976194657587,
+        "mu_plus_3sig": 388.837083863897
+      },
+      "cold_ucg_20C_14040rpm_V": {
+        "mean": 567.1916183956481,
+        "std": 8.131936208090469,
+        "p05": 553.526592465224,
+        "p50": 567.2392938212156,
+        "p95": 580.4778821952282,
+        "mu_minus_3sig": 542.7958097713768,
+        "mu_plus_3sig": 591.5874270199195
+      },
+      "sf_14040rpm_bonded_550MPa": {
+        "mean": 2.221328749734136,
+        "std": 0.02023506734246968,
+        "p05": 2.187675037801676,
+        "p50": 2.221519678126218,
+        "p95": 2.2545793409622017,
+        "mu_minus_3sig": 2.160623547706727,
+        "mu_plus_3sig": 2.282033951761545
+      },
+      "peak_efficiency_pct": {
+        "mean": 98.34275370984096,
+        "std": 0.008496063545819865,
+        "p05": 98.32867830419968,
+        "p50": 98.34297305776917,
+        "p95": 98.35668193081412,
+        "mu_minus_3sig": 98.3172655192035,
+        "mu_plus_3sig": 98.36824190047842
+      },
+      "prob_sf_ge_2p0_pct": 100.0
+    },
+    "runtime_s": 24.99928307533264
+  },
+  "gates": {
+    "skew_3d_bulk_excl_interface_lt_275MPa": true,
+    "shrink_fit_H6r6_with_key_cold_hub_SF_ge_2p0": true,
+    "shrink_fit_pure_H6u6_cold_hub_SF_ge_2p0": false,
+    "rotordynamics_v6p0_Ncr1_ge_18252rpm": false,
+    "rotordynamics_v6p3_upgrade_available_ge_18252rpm": true,
+    "cooling_jacket_dP_lt_50kPa": true,
+    "thermal_3d_cu_hotspot_lt_180C_air": true,
+    "wltp_magnet_lt_150C": true,
+    "wltp_winding_lt_180C": true,
+    "monte_carlo_P_SF14k_ge_2p0_pct": 100.0
+  }
+}
