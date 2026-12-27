@@ -1,0 +1,15 @@
+{
+  "step_file": "cad/v5p2_ipmsm.step",
+  "stl_file": "cad/v5p2_rotor.stl",
+  "cross_section_png": "docs/plots/cross_section_v5p2.png",
+  "step_size_MB": 28.467422485351562,
+  "abs_errors_mm3": {
+    "shaft": 0.0,
+    "rotor": 3.725290298461914e-09,
+    "stator": 0.18024847470223904,
+    "magnets": 2.3283064365386963e-10
+  },
+  "max_volume_closure_err_mm3": 0.18024847470223904,
+  "passes_1mm3_closure_gate": true,
+  "runtime_s": 44.58990931510925
+}

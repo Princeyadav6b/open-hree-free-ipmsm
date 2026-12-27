@@ -1,0 +1,28 @@
+{
+  "mode": "solve",
+  "status": "SOLVED",
+  "solver_backend": "FEMM 4.2 native Lua CLI (1-pole 45 deg AP, 1000 mm depth)",
+  "fem_file": "simulation/femm42/v5p2_ipmsm.fem",
+  "reference_depth_mm": 1000.0,
+  "stack_scale_factor": 0.21,
+  "open_circuit_150C": {
+    "id_A": 0.0,
+    "iq_A": 0.0,
+    "T_1000mm_1pole_Nm": -0.4630662657136214,
+    "T_scaled_Nm": -0.777951326398884,
+    "T_dq_scaled_Nm": 0.0,
+    "psi_d_scaled_Wb": 0.04377739803744644,
+    "psi_q_scaled_Wb": -0.0001644879388484205,
+    "B_gap_peak_T": 0.5356408812336062
+  },
+  "load_5280rpm": {
+    "id_A": -714.9635231997314,
+    "iq_A": 571.9708185597851,
+    "T_1000mm_1pole_Nm": 258.5936823535442,
+    "T_scaled_Nm": 434.4373863539542,
+    "T_dq_scaled_Nm": 367.4601361683174,
+    "psi_d_scaled_Wb": -0.015928045661613613,
+    "psi_q_scaled_Wb": 0.0984018499689665,
+    "B_gap_peak_T": 1.3619261205975355
+  }
+}

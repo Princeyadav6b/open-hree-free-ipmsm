@@ -1,0 +1,469 @@
+{
+  "v5p2_reference": {
+    "name": "v5.2_ref_b15_ri10_d20_d20",
+    "active_mass_kg": 64.91076824104199,
+    "T_skewed_avg_400V_Nm": 381.06843885967675,
+    "T_skewed_avg_430V_Nm": 383.55626034543576,
+    "ripple_400V_pct": 2.2333414232173205,
+    "VM_18k_bonded_MPa": 406.91227557060927,
+    "VM_18k_split_MPa": 450.2180843600251,
+    "outer_bridge_VM_MPa": 164.97854396215976,
+    "SF_550_bonded": 1.3516426832509296,
+    "max_rpm_sf2_550_bonded": 14797.503664018828
+  },
+  "candidates": [
+    {
+      "name": "R1_b12_ri20_d20_d18",
+      "params": {
+        "R_ro": 76.0,
+        "L_stack": 210.0,
+        "yoke": 12.9,
+        "tooth_width": 5.8,
+        "main_slot_depth": 24.0,
+        "tip_depth": 2.5,
+        "bridge1": 1.2,
+        "bridge2": 1.2,
+        "rib_inter1": 2.0,
+        "rib_d1": 2.0,
+        "rib_d2": 1.8,
+        "pocket_fillet": 2.4
+      },
+      "gates_ok": true,
+      "r_fillet_mm": 2.4,
+      "l1_inter_relief_mm": 0.55,
+      "r_outer_l2_tip_mm": 55.0,
+      "inter_layer_iron_mm": 5.625656834418178,
+      "q_axis_ligament_mm": 10.54495733164561,
+      "active_mass_kg": 64.92992846805798,
+      "psi_pm_mWb": 37.205649253970435,
+      "I_pk_400_A": 917.2648721492677,
+      "J_pk_400_A_mm2": 14.280213339498012,
+      "id_400_A": -740.497934742579,
+      "iq_400_A": 541.3295247083681,
+      "V_pk_400_V": 229.4459272852604,
+      "T_skewed_avg_400V_Nm": 364.81639267185665,
+      "P_skewed_avg_400V_kW": 201.71439184635798,
+      "ripple_400V_pct": 1.9106969154055384,
+      "ripple_unskewed_400V_pct": 24.983889762104727,
+      "reconcil_diff_400V_pct": 0.7777194115764533,
+      "V_pk_430_V": 235.1388123463961,
+      "T_skewed_avg_430V_Nm": 366.95399578390925,
+      "P_skewed_avg_430V_kW": 202.89631601538622,
+      "ripple_430V_pct": 1.6313145653014502,
+      "B_tooth_mean_T": 1.328635898459121,
+      "B_yoke_mean_T": 1.206579891217237,
+      "VM_18k_bonded_MPa": 348.2774953604807,
+      "VM_18k_bonded_node_MPa": 317.06124227559496,
+      "VM_18k_split_MPa": 338.53479557110904,
+      "outer_bridge_VM_MPa": 213.0069292924335,
+      "hub_bore_VM_MPa": 165.09376499107663,
+      "peak_xy_bonded_mm": [
+        47.26342453744325,
+        -0.888346916074187
+      ],
+      "peak_r_bonded_mm": 47.271772330323,
+      "SF_550_bonded": 1.5792005148961137,
+      "SF_550_split": 1.6246483587370941,
+      "max_rpm_sf2_550_bonded": 15994.701729421851,
+      "min_yield_MPa_sf2_18k_bonded": 696.5549907209614,
+      "clears_both_380Nm_and_275MPa": false,
+      "fillet_sweep": [
+        {
+          "rf": 2.0,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.25,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 369.47222972409,
+          "outer_bridge_VM_MPa": 224.82950662619956,
+          "peak_xy_mm": [
+            47.14623444100793,
+            0.8911437313110959
+          ],
+          "peak_r_mm": 47.15465575228322
+        },
+        {
+          "rf": 2.2,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.4,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 355.0368100342654,
+          "outer_bridge_VM_MPa": 216.32369200965218,
+          "peak_xy_mm": [
+            47.23122575162378,
+            -0.8850589092762968
+          ],
+          "peak_r_mm": 47.23951751736822
+        },
+        {
+          "rf": 2.4,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.55,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 348.2774953604807,
+          "outer_bridge_VM_MPa": 213.0069292924335,
+          "peak_xy_mm": [
+            47.26342453744325,
+            -0.888346916074187
+          ],
+          "peak_r_mm": 47.271772330323
+        }
+      ]
+    },
+    {
+      "name": "R2_b12_ri22_d20_d16",
+      "params": {
+        "R_ro": 76.0,
+        "L_stack": 210.0,
+        "yoke": 12.9,
+        "tooth_width": 5.8,
+        "main_slot_depth": 24.0,
+        "tip_depth": 2.5,
+        "bridge1": 1.2,
+        "bridge2": 1.2,
+        "rib_inter1": 2.2,
+        "rib_d1": 2.0,
+        "rib_d2": 1.6,
+        "pocket_fillet": 2.4
+      },
+      "gates_ok": true,
+      "r_fillet_mm": 2.4,
+      "l1_inter_relief_mm": 0.55,
+      "r_outer_l2_tip_mm": 54.5,
+      "inter_layer_iron_mm": 5.898564120124935,
+      "q_axis_ligament_mm": 10.174608976140101,
+      "active_mass_kg": 64.92992846805798,
+      "psi_pm_mWb": 35.62568782911303,
+      "I_pk_400_A": 918.4014729039251,
+      "J_pk_400_A_mm2": 14.29790822976489,
+      "id_400_A": -745.6048170511485,
+      "iq_400_A": 536.2226423997986,
+      "V_pk_400_V": 229.61097220037243,
+      "T_skewed_avg_400V_Nm": 359.48245191699397,
+      "P_skewed_avg_400V_kW": 198.76514768648985,
+      "ripple_400V_pct": 1.4719438021721307,
+      "ripple_unskewed_400V_pct": 21.855989613802308,
+      "reconcil_diff_400V_pct": 0.7250367649692452,
+      "V_pk_430_V": 235.95414574518085,
+      "T_skewed_avg_430V_Nm": 361.34543255284933,
+      "P_skewed_avg_430V_kW": 199.7952275116613,
+      "ripple_430V_pct": 1.121370802840189,
+      "B_tooth_mean_T": 1.3296840648653572,
+      "B_yoke_mean_T": 1.2075821173362191,
+      "VM_18k_bonded_MPa": 359.76535469102305,
+      "VM_18k_bonded_node_MPa": 327.42794739173024,
+      "VM_18k_split_MPa": 349.8683225094574,
+      "outer_bridge_VM_MPa": 217.3817795505543,
+      "hub_bore_VM_MPa": 164.98456977879349,
+      "peak_xy_bonded_mm": [
+        46.71394950196096,
+        0.7907893994885511
+      ],
+      "peak_r_bonded_mm": 46.720642396547824,
+      "SF_550_bonded": 1.528774221387593,
+      "SF_550_split": 1.5720199989958588,
+      "max_rpm_sf2_550_bonded": 15737.262273495668,
+      "min_yield_MPa_sf2_18k_bonded": 719.5307093820461,
+      "clears_both_380Nm_and_275MPa": false,
+      "fillet_sweep": [
+        {
+          "rf": 2.0,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.25,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 389.3180578116732,
+          "outer_bridge_VM_MPa": 223.77711891553795,
+          "peak_xy_mm": [
+            47.21382459021093,
+            -0.7873303878505425
+          ],
+          "peak_r_mm": 47.22038883337196
+        },
+        {
+          "rf": 2.2,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.4,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 373.52978458573386,
+          "outer_bridge_VM_MPa": 216.83192428628655,
+          "peak_xy_mm": [
+            47.247628217028364,
+            0.7852553920988204
+          ],
+          "peak_r_mm": 47.25415323720609
+        },
+        {
+          "rf": 2.4,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.55,
+          "r_outer_l2_tip_mm": 54.5,
+          "vm_bonded_MPa": 359.76535469102305,
+          "outer_bridge_VM_MPa": 217.3817795505543,
+          "peak_xy_mm": [
+            46.71394950196096,
+            0.7907893994885511
+          ],
+          "peak_r_mm": 46.720642396547824
+        }
+      ]
+    },
+    {
+      "name": "R3_b13_ri20_d22_d18",
+      "params": {
+        "R_ro": 76.0,
+        "L_stack": 210.0,
+        "yoke": 12.9,
+        "tooth_width": 5.8,
+        "main_slot_depth": 24.0,
+        "tip_depth": 2.5,
+        "bridge1": 1.3,
+        "bridge2": 1.3,
+        "rib_inter1": 2.0,
+        "rib_d1": 2.2,
+        "rib_d2": 1.8,
+        "pocket_fillet": 2.4
+      },
+      "gates_ok": true,
+      "r_fillet_mm": 2.4,
+      "l1_inter_relief_mm": 0.55,
+      "r_outer_l2_tip_mm": 54.5,
+      "inter_layer_iron_mm": 5.920665414006206,
+      "q_axis_ligament_mm": 10.259538902556786,
+      "active_mass_kg": 64.92992846805798,
+      "psi_pm_mWb": 35.628225325846046,
+      "I_pk_400_A": 918.4014729039251,
+      "J_pk_400_A_mm2": 14.29790822976489,
+      "id_400_A": -745.6048170511485,
+      "iq_400_A": 536.2226423997986,
+      "V_pk_400_V": 229.25381170064645,
+      "T_skewed_avg_400V_Nm": 358.9872659029605,
+      "P_skewed_avg_400V_kW": 198.49134928357262,
+      "ripple_400V_pct": 1.5443917664586735,
+      "ripple_unskewed_400V_pct": 22.137496474198223,
+      "reconcil_diff_400V_pct": 0.7619836868449702,
+      "V_pk_430_V": 235.6497175781526,
+      "T_skewed_avg_430V_Nm": 361.0253000247294,
+      "P_skewed_avg_430V_kW": 199.6182197359224,
+      "ripple_430V_pct": 1.1882151548664441,
+      "B_tooth_mean_T": 1.328143845074259,
+      "B_yoke_mean_T": 1.2058654364513597,
+      "VM_18k_bonded_MPa": 345.2815108091314,
+      "VM_18k_bonded_node_MPa": 312.49943487177575,
+      "VM_18k_split_MPa": 336.0879209019223,
+      "outer_bridge_VM_MPa": 182.44292101430145,
+      "hub_bore_VM_MPa": 165.54496149920115,
+      "peak_xy_bonded_mm": [
+        46.695632889073075,
+        0.8917932229024397
+      ],
+      "peak_r_bonded_mm": 46.70414784645468,
+      "SF_550_bonded": 1.592903132030244,
+      "SF_550_split": 1.6364765461490711,
+      "max_rpm_sf2_550_bonded": 16063.944328492287,
+      "min_yield_MPa_sf2_18k_bonded": 690.5630216182628,
+      "clears_both_380Nm_and_275MPa": false,
+      "fillet_sweep": [
+        {
+          "rf": 2.0,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.25,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 370.42791781344584,
+          "outer_bridge_VM_MPa": 188.12117525182177,
+          "peak_xy_mm": [
+            47.197422091847244,
+            0.8859457360253826
+          ],
+          "peak_r_mm": 47.20573643068363
+        },
+        {
+          "rf": 2.2,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.4,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 359.3093312610197,
+          "outer_bridge_VM_MPa": 185.93455049231238,
+          "peak_xy_mm": [
+            47.23006250521403,
+            -0.886279209253713
+          ],
+          "peak_r_mm": 47.23837735446868
+        },
+        {
+          "rf": 2.4,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.55,
+          "r_outer_l2_tip_mm": 54.5,
+          "vm_bonded_MPa": 345.2815108091314,
+          "outer_bridge_VM_MPa": 182.44292101430145,
+          "peak_xy_mm": [
+            46.695632889073075,
+            0.8917932229024397
+          ],
+          "peak_r_mm": 46.70414784645468
+        }
+      ]
+    },
+    {
+      "name": "R4_b12_ri18_d20_d16",
+      "params": {
+        "R_ro": 76.0,
+        "L_stack": 210.0,
+        "yoke": 12.9,
+        "tooth_width": 5.8,
+        "main_slot_depth": 24.0,
+        "tip_depth": 2.5,
+        "bridge1": 1.2,
+        "bridge2": 1.2,
+        "rib_inter1": 1.8,
+        "rib_d1": 2.0,
+        "rib_d2": 1.6,
+        "pocket_fillet": 2.4
+      },
+      "gates_ok": true,
+      "r_fillet_mm": 2.4,
+      "l1_inter_relief_mm": 0.55,
+      "r_outer_l2_tip_mm": 55.0,
+      "inter_layer_iron_mm": 5.688568417893125,
+      "q_axis_ligament_mm": 10.914936478443865,
+      "active_mass_kg": 64.92992846805798,
+      "psi_pm_mWb": 38.811996839694245,
+      "I_pk_400_A": 916.1837953781874,
+      "J_pk_400_A_mm2": 14.263382860760471,
+      "id_400_A": -735.3910524340095,
+      "iq_400_A": 546.4364070169376,
+      "V_pk_400_V": 229.35059714632519,
+      "T_skewed_avg_400V_Nm": 370.11641042496234,
+      "P_skewed_avg_400V_kW": 204.6448792896792,
+      "ripple_400V_pct": 2.2781902131184943,
+      "ripple_unskewed_400V_pct": 27.740488036202382,
+      "reconcil_diff_400V_pct": 0.8252999331157304,
+      "V_pk_430_V": 234.34017757816883,
+      "T_skewed_avg_430V_Nm": 372.4943229404335,
+      "P_skewed_avg_430V_kW": 205.95967540782829,
+      "ripple_430V_pct": 2.0909759556977883,
+      "B_tooth_mean_T": 1.3275941941657998,
+      "B_yoke_mean_T": 1.2058930494859919,
+      "VM_18k_bonded_MPa": 363.18505767246256,
+      "VM_18k_bonded_node_MPa": 333.1778288837273,
+      "VM_18k_split_MPa": 352.8008458170799,
+      "outer_bridge_VM_MPa": 218.75134182428147,
+      "hub_bore_VM_MPa": 164.85900494627055,
+      "peak_xy_bonded_mm": [
+        47.28033289253076,
+        -0.7816791898779804
+      ],
+      "peak_r_bonded_mm": 47.28679414788461,
+      "SF_550_bonded": 1.5143794833542297,
+      "SF_550_split": 1.5589531786019692,
+      "max_rpm_sf2_550_bonded": 15662.997040904567,
+      "min_yield_MPa_sf2_18k_bonded": 726.3701153449251,
+      "clears_both_380Nm_and_275MPa": false,
+      "fillet_sweep": [
+        {
+          "rf": 2.0,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.25,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 394.8182232733999,
+          "outer_bridge_VM_MPa": 222.5415825519525,
+          "peak_xy_mm": [
+            47.211760531466076,
+            -0.788637306213177
+          ],
+          "peak_r_mm": 47.21834687154188
+        },
+        {
+          "rf": 2.2,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.4,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 378.04503033988243,
+          "outer_bridge_VM_MPa": 224.21666349220772,
+          "peak_xy_mm": [
+            47.24741856413085,
+            -0.7839390208971111
+          ],
+          "peak_r_mm": 47.25392175642844
+        },
+        {
+          "rf": 2.4,
+          "gates_ok": true,
+          "l1_inter_relief_mm": 0.55,
+          "r_outer_l2_tip_mm": 55.0,
+          "vm_bonded_MPa": 363.18505767246256,
+          "outer_bridge_VM_MPa": 218.75134182428147,
+          "peak_xy_mm": [
+            47.28033289253076,
+            -0.7816791898779804
+          ],
+          "peak_r_mm": 47.28679414788461
+        }
+      ]
+    }
+  ],
+  "runtime_s": 782.706939458847,
+  "zone_breakdown_06mm": {
+    "v5.2_rf20_18000rpm": {
+      "qmax_bonded_MPa": 406.9,
+      "sf_bonded": 1.35,
+      "qmax_split_MPa": 450.2,
+      "sf_split": 1.22,
+      "elem_hub_MPa": 165.7,
+      "elem_L2_drib_MPa": 342.7,
+      "elem_L1_drib_MPa": 242.3,
+      "elem_L1_inter_MPa": 369.3,
+      "pure_outer_bridge_MPa": 165.0
+    },
+    "v5.2_rf24_18000rpm": {
+      "qmax_bonded_MPa": 417.0,
+      "sf_bonded": 1.32,
+      "qmax_split_MPa": 435.4,
+      "sf_split": 1.26,
+      "elem_hub_MPa": 164.1,
+      "elem_L2_drib_MPa": 318.0,
+      "elem_L1_drib_MPa": 223.4,
+      "elem_L1_inter_MPa": 375.2
+    },
+    "R1_rf24_18000rpm": {
+      "qmax_bonded_MPa": 348.3,
+      "sf_bonded": 1.58,
+      "qmax_split_MPa": 338.5,
+      "sf_split": 1.62,
+      "elem_hub_MPa": 162.9,
+      "elem_L2_drib_MPa": 317.1,
+      "elem_L1_drib_MPa": 212.4,
+      "elem_L1_inter_MPa": 289.2,
+      "pure_outer_bridge_MPa": 213.0
+    },
+    "R3_rf24_18000rpm": {
+      "qmax_bonded_MPa": 345.3,
+      "sf_bonded": 1.59,
+      "qmax_split_MPa": 336.1,
+      "sf_split": 1.64,
+      "elem_hub_MPa": 163.2,
+      "elem_L2_drib_MPa": 312.5,
+      "elem_L1_drib_MPa": 216.2,
+      "elem_L1_inter_MPa": 293.2,
+      "pure_outer_bridge_MPa": 182.4
+    }
+  },
+  "gearbox_10p5_v5p2_verification": {
+    "gear_ratio": 10.5,
+    "motor_overspeed_rpm": 14040.0,
+    "v5p2_qmax_bonded_MPa": 247.6,
+    "v5p2_sf_550_bonded": 2.22,
+    "v5p2_qmax_split_MPa": 273.9,
+    "v5p2_sf_550_split": 2.01,
+    "elem_zones_MPa": {
+      "hub": 100.8,
+      "L2_drib": 208.5,
+      "L1_drib": 147.4,
+      "L1_inter": 224.7
+    },
+    "passes_sf2_550_bonded": true,
+    "passes_sf2_550_split": true,
+    "max_certified_rpm_sf2_bonded": 14798,
+    "max_certified_rpm_sf2_split": 14068
+  },
+  "promotion_decision": "NO_PROMOTION \u2014 HARD_PARETO_WALL (0/4 candidates clear >=380 Nm @ 400 V; retain v5.2 paired with 10.5:1 gearbox / 14,040 rpm overspeed)"
+}

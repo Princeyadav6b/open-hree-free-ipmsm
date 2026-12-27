@@ -1,0 +1,80 @@
+{
+  "primary_cir_file": "simulation/ltspice/inverter_v5p2.cir",
+  "spice_tool_detected": "ltspice",
+  "synced_dq_params_150C": {
+    "Rs_5280_ohm": 0.0036483059029673377,
+    "Ld_inc_uH": 84.21139910547498,
+    "Lq_inc_uH": 80.89382600558956,
+    "Ld_app_uH": 86.02026448686473,
+    "Lq_app_uH": 177.07768540081258,
+    "psi_pm_mWb": 42.976251066727315
+  },
+  "ltspice_runs": {
+    "5280rpm": {
+      "solver": "LTspice",
+      "status": "SOLVED",
+      "n_pts": 30826,
+      "id_peak_neg_A": -1284.1844482421875,
+      "diff_vs_python_id_pk_pct": 0.0020681738123141556
+    },
+    "15000rpm": {
+      "solver": "LTspice",
+      "status": "SOLVED",
+      "n_pts": 26602,
+      "id_peak_neg_A": -838.0469970703125,
+      "diff_vs_python_id_pk_pct": 0.04056071711128618
+    },
+    "18000rpm": {
+      "solver": "LTspice",
+      "status": "SOLVED",
+      "n_pts": 4215,
+      "id_peak_neg_A": -505.190673828125,
+      "diff_vs_python_id_pk_pct": 0.00019864874141723655
+    }
+  },
+  "python_state_space_runs": {
+    "5280rpm": {
+      "rpm": 5280.0,
+      "id_peak_neg_A": -1284.1578896250055,
+      "iq_peak_abs_A": 589.637925329366,
+      "I_pk_max_A": 1284.1974375482207,
+      "id_ss_analytic_A": -499.5168931518812,
+      "iq_ss_analytic_A": -4.6532357668506155,
+      "id_final_A": -487.8507699125628,
+      "iq_final_A": 96.73244548532583,
+      "transient_to_ss_ratio": 2.5707997211508706
+    },
+    "15000rpm": {
+      "rpm": 15000.0,
+      "id_peak_neg_A": -838.3870528711252,
+      "iq_peak_abs_A": 265.67520274909475,
+      "I_pk_max_A": 838.4246421888439,
+      "id_ss_analytic_A": -499.541685061817,
+      "iq_ss_analytic_A": -3.9544314060913646,
+      "id_final_A": -475.67744032386884,
+      "iq_final_A": -9.134054850171946,
+      "transient_to_ss_ratio": 1.678312497118988
+    },
+    "18000rpm": {
+      "rpm": 18000.0,
+      "id_peak_neg_A": -505.19167738503387,
+      "iq_peak_abs_A": 8.36668137207002,
+      "I_pk_max_A": 505.20979426321776,
+      "id_ss_analytic_A": -499.5311731615826,
+      "iq_ss_analytic_A": -4.264741992174859,
+      "id_final_A": -499.6787994690977,
+      "iq_final_A": -4.179926706047937,
+      "transient_to_ss_ratio": 1.0113316335948073
+    }
+  },
+  "svpwm_5280rpm_check": {
+    "rpm": 5280.0,
+    "V_ph_pk_V": 229.85926921586457,
+    "V_dc_nom_V": 400.0,
+    "svpwm_mod_index": 0.9953198321813255,
+    "linear_svpwm_ok": true,
+    "f_sw_Hz": 10000.0,
+    "ripple_id_pp_A": 79.16584616195071,
+    "ripple_iq_pp_A": 82.41255230289165
+  }
+}

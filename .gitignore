@@ -1,0 +1,26 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Large transient solver outputs & local logs
+*.ans
+*.raw
+*.op.raw
+*.log
+*.msh
+
+# Blender backups
+*.blend1
+*.blend2
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+.vscode/
+.idea/

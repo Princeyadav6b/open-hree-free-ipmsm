@@ -1,0 +1,196 @@
+"""
+tests/test_repo_integrity.py — Automated integrity, path-isolation, link,
+and frozen v5.2 / v5.2.1 baseline regression checks.
+
+Runs cleanly with lightweight dependencies only: pytest, numpy, scipy, shapely.
+"""
+
+from __future__ import annotations
+
+import csv
+import importlib
+import json
+import math
+import os
+import py_compile
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+PY_DIR = REPO_ROOT / "simulation" / "python_fem"
+PARETO_DIR = REPO_ROOT / "pareto_study_v5p3"
+RESULTS_DIR = REPO_ROOT / "docs" / "results_json"
+
+FORBIDDEN_PATH_RE = re.compile(r"v5_pmsm_india|e:[/\\]", re.IGNORECASE)
+
+
+def _load_json(path: Path) -> dict:
+    assert path.is_file(), f"Missing JSON file: {path}"
+    with path.open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def test_python_modules_compile_and_have_no_hardcoded_local_paths() -> None:
+    py_files = sorted(list(PY_DIR.glob("*.py")) + list(PARETO_DIR.glob("*.py")))
+    assert len(py_files) == 11, f"Expected 11 python modules, found {len(py_files)}"
+    for fp in py_files:
+        py_compile.compile(str(fp), doraise=True)
+        txt = fp.read_text(encoding="utf-8")
+        assert not FORBIDDEN_PATH_RE.search(txt), f"Hardcoded local path found in {fp.relative_to(REPO_ROOT)}"
+
+
+def test_python_modules_import_cleanly_inside_repo() -> None:
+    saved = list(sys.path)
+    try:
+        sys.path = [str(PY_DIR), str(PARETO_DIR)] + [
+            p for p in sys.path if "v5_pmsm_india" not in p.lower() or ".venv" in p.lower()
+        ]
+        mods = [
+            "v5_common", "v5_geometry", "v5_em_solver", "v5_demag",
+            "v5_structural", "v5_thermal", "v5_spice", "femm_v5",
+            "v5p2_config", "run_v5p2_pipeline", "v5p3_screen",
+        ]
+        for name in mods:
+            m = importlib.import_module(name)
+            assert m.__file__ is not None
+            assert str(REPO_ROOT).lower() in str(Path(m.__file__).resolve()).lower(), (
+                f"Module {name} resolved outside repo: {m.__file__}"
+            )
+    finally:
+        sys.path = saved
+
+
+def test_all_audit_jsons_exist_and_parse() -> None:
+    required = [
+        RESULTS_DIR / "v5p2_final_audit_matrix.json",
+        RESULTS_DIR / "v5p2_em_results.json",
+        RESULTS_DIR / "v5p2_demag_results.json",
+        RESULTS_DIR / "v5p2_structural_results.json",
+        RESULTS_DIR / "v5p2_thermal_results.json",
+        REPO_ROOT / "cad" / "v5p2_cad_report.json",
+        REPO_ROOT / "simulation" / "femm42" / "femm_v5p2_results.json",
+        REPO_ROOT / "simulation" / "ltspice" / "v5p2_spice_results.json",
+        PARETO_DIR / "v5p3_rib_swap_screen.json",
+    ]
+    for fp in required:
+        data = _load_json(fp)
+        assert isinstance(data, dict) and len(data) > 0, f"Empty JSON: {fp}"
+
+
+def test_frozen_v5p2_performance_and_safety_assertions() -> None:
+    em = _load_json(RESULTS_DIR / "v5p2_em_results.json")
+    dm = _load_json(RESULTS_DIR / "v5p2_demag_results.json")
+    st = _load_json(RESULTS_DIR / "v5p2_structural_results.json")
+    th = _load_json(RESULTS_DIR / "v5p2_thermal_results.json")
+    cad = _load_json(REPO_ROOT / "cad" / "v5p2_cad_report.json")
+    femm = _load_json(REPO_ROOT / "simulation" / "femm42" / "femm_v5p2_results.json")
+    sp = _load_json(REPO_ROOT / "simulation" / "ltspice" / "v5p2_spice_results.json")
+    p53 = _load_json(PARETO_DIR / "v5p3_rib_swap_screen.json")
+
+    # EM: skewed 6-step torque, ripple, current density, stator saturation
+    sw5 = em["sweep_6step_5280rpm"]
+    sw4 = em["sweep_6step_4000rpm"]
+    op5 = em["operating_points"]["5280rpm_210kW_400V"]
+    m06 = em["mesh_06mm_checks"]["5280rpm_210kW_400V"]
+    assert sw5["avg_T_vw_Nm"] >= 380.0
+    assert sw5["ripple_skewed_pk2pk_pct"] <= 3.0
+    assert sw5["max_reconciliation_diff_pct"] <= 2.0
+    assert sw4["avg_T_vw_Nm"] >= 238.73
+    assert op5["J_pk_A_mm2"] <= 15.0
+    assert m06["B_tooth"]["mean"] <= 1.80
+    assert m06["B_yoke"]["mean"] <= 1.65
+
+    # Active mass
+    assert th["mass_breakdown"]["total_active_mass_kg"] <= 65.0
+
+    # Certified 14,040 rpm overspeed envelope (bonded & split >= 2.0 on 550 MPa steel)
+    gb = p53["gearbox_10p5_v5p2_verification"]
+    assert gb["motor_overspeed_rpm"] == pytest.approx(14040.0)
+    assert gb["v5p2_sf_550_bonded"] >= 2.0
+    assert gb["v5p2_sf_550_split"] >= 2.0
+
+    # Keep 18,000 rpm Pareto wall honest & visible (not silently altered)
+    assert st["rpm_18000_06mm_bonded"]["vm_q_max_MPa"] > 275.0
+    assert st["rpm_18000_06mm_bonded"]["sf_hs_550_q_max"] == pytest.approx(550.0 / st["rpm_18000_06mm_bonded"]["vm_q_max_MPa"], rel=1e-4)
+
+    # Demagnetization 150 C (0.6 mm mesh)
+    assert all(dm["gates"].values())
+
+    # Thermal ODE gates
+    assert all(th["gates"].values())
+
+    # CAD volume closure
+    assert cad["max_volume_closure_err_mm3"] < 1.0
+    assert cad["passes_1mm3_closure_gate"] is True
+
+    # Independent FEMM 4.2 torque & OC flux agreement within 2%
+    sk_t = m06["T_vw_Nm"]
+    femm_t = femm["load_5280rpm"]["T_scaled_Nm"]
+    assert abs(femm_t - sk_t) / sk_t * 100.0 <= 2.0
+    sk_psi = em["d_axis_alignment"]["psi_pm_d_Wb"]
+    femm_psi = femm["open_circuit_150C"]["psi_d_scaled_Wb"]
+    assert abs(femm_psi - sk_psi) / sk_psi * 100.0 <= 2.0
+
+    # Independent LTspice cross-check < 0.5%
+    for spd in ("5280rpm", "15000rpm", "18000rpm"):
+        assert sp["ltspice_runs"][spd]["status"] == "SOLVED"
+        assert sp["ltspice_runs"][spd]["diff_vs_python_id_pk_pct"] < 0.5
+
+    # UCG back-EMF at 14,040 rpm > 400 V bus (confirming mandatory ASC note)
+    we_14k = em["params"]["p"] * 2.0 * math.pi * 14040.0 / 60.0
+    e_ll_pk_14k = math.sqrt(3.0) * we_14k * sk_psi
+    assert e_ll_pk_14k > 400.0
+
+
+def test_structured_bom_matches_active_mass() -> None:
+    th = _load_json(RESULTS_DIR / "v5p2_thermal_results.json")
+    bom_json = _load_json(REPO_ROOT / "bom" / "bom_v5p2.json")
+    bom_csv = REPO_ROOT / "bom" / "bom_v5p2.csv"
+    assert bom_csv.is_file()
+
+    sum_json = sum(float(it["mass_kg_active"]) for it in bom_json["items"])
+    assert sum_json == pytest.approx(th["mass_breakdown"]["total_active_mass_kg"], abs=0.005)
+    # Exact L1 & L2 magnet sub-masses from chamfered cross-section areas
+    em = _load_json(RESULTS_DIR / "v5p2_em_results.json")
+    p = em["params"]; ch = p["mag_chamfer"]
+    m_l1 = 32 * (p["w_sub1"] * p["t_m1"] - 2 * ch * ch) * 1e-6 * p["L_stack"] * 1e-3 * p["rho_mag"]
+    m_l2 = 16 * (p["w_m2"] * p["t_m2"] - 2 * ch * ch) * 1e-6 * p["L_stack"] * 1e-3 * p["rho_mag"]
+    assert bom_json["items"][2]["mass_kg_active"] == pytest.approx(m_l1, abs=0.002)
+    assert bom_json["items"][3]["mass_kg_active"] == pytest.approx(m_l2, abs=0.002)
+    for it in bom_json["items"]:
+        assert it["supplier"] == "TBD_QUOTE"
+        assert it["unit_cost_inr"] == "TBD_QUOTE"
+
+    with bom_csv.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    sum_csv = sum(float(r["mass_kg_active"]) for r in rows)
+    assert sum_csv == pytest.approx(sum_json, abs=1e-4)
+    assert len(rows) == len(bom_json["items"])
+
+
+def test_markdown_local_links_and_images_exist() -> None:
+    md_files = [
+        REPO_ROOT / "README.md",
+        REPO_ROOT / "BOM_AND_MANUFACTURING.md",
+        REPO_ROOT / "CONTRIBUTING.md",
+        REPO_ROOT / "docs" / "V5P2_FINAL_AUDIT.md",
+        REPO_ROOT / "docs" / "SAFETY_AND_FMEA.md",
+        PARETO_DIR / "V5P3_PARETO_NOTE.md",
+    ]
+    link_re = re.compile(r'src="([^"]+)"|\]\(([^)#]+)\)')
+    missing: list[str] = []
+    for md in md_files:
+        assert md.is_file(), f"Missing markdown file: {md}"
+        txt = md.read_text(encoding="utf-8")
+        assert not FORBIDDEN_PATH_RE.search(txt), f"Hardcoded local path in {md.relative_to(REPO_ROOT)}"
+        for a, b in link_re.findall(txt):
+            target = a or b
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            resolved = (md.parent / target).resolve()
+            if not resolved.exists():
+                missing.append(f"{md.relative_to(REPO_ROOT)} -> {target}")
+    assert not missing, f"Broken local links/images: {missing}"

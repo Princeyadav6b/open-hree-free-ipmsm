@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "open-hree-free-ipmsm-210kw: 210 kW / 380 Nm HREE-Free (Zero Dy/Tb) EV Traction IPMSM Active-Core Baseline"
+message: "If you use this open hardware design, CAD, simulation code, or Pareto dataset in your research or engineering work, please cite it using this metadata."
+type: software
+version: "5.2.1"
+date-released: "2026-12-27"
+license:
+  - MIT
+  - CERN-OHL-P-2.0
+repository-code: "https://github.com/Princeyadav6b/open-hree-free-ipmsm-210kw"
+authors:
+  - name: "open-hree-free-ipmsm-210kw Contributors"
+keywords:
+  - IPMSM
+  - electric vehicle traction motor
+  - HREE-free
+  - NdPrFeB
+  - finite element method
+  - FEMM
+  - LTspice
+  - open hardware
+abstract: "Self-contained open-source active-core reference design (v5.2.1, frozen geometry y129_tw58_s240_L210) for a 210 kW / 380 Nm, 48-slot / 8-pole, zero Dy/Tb NdPrFeB EV traction IPMSM verified digitally across Python P2 nonlinear FEM (scikit-fem + Gmsh), FEMM 4.2, ADI LTspice, 5-node thermal ODE, and build123d STEP/STL CAD for a 14,040 rpm overspeed envelope (8.0:1 gearbox), including the v5.3 rib-redistribution hard Pareto-wall study at 18,000 rpm."

@@ -1,0 +1,169 @@
+{
+  "rpm_18000_1mm_bonded": {
+    "rpm": 18000.0,
+    "load_mode": "outer_long_wall",
+    "n_tris": 6630,
+    "n_nodes_p2": 13903,
+    "vm_q_max_MPa": 382.22750224807305,
+    "vm_elem_max_MPa": 346.76881657367284,
+    "vm_node_max_MPa": 346.76881657367284,
+    "vm_p99_MPa": 203.7321818286204,
+    "vm_p999_MPa": 304.22355692286106,
+    "vm_p9995_MPa": 320.46645189504784,
+    "peak_xy_mm": [
+      64.27457029668864,
+      12.21629550286
+    ],
+    "peak_r_mm": 65.42521121583917,
+    "reg_outer_bridge_max_MPa": 164.87952338600627,
+    "reg_ribs_web_max_MPa": 382.22750224807305,
+    "reg_hub_bore_max_MPa": 167.49924692844283,
+    "max_outer_radial_growth_mm": 0.02972598917339205,
+    "max_total_disp_mm": 0.030131482420768685,
+    "sf_hs_550_q_max": 1.4389336109127997,
+    "sf_hs_550_node_max": 1.586071104761952,
+    "sf_std_420_q_max": 1.0988220301515925,
+    "passes_sf2_550": false,
+    "total_mag_force_N_per_m": [
+      515830.5906291176,
+      1.8189894035458565e-12
+    ]
+  },
+  "rpm_18000_06mm_bonded": {
+    "rpm": 18000.0,
+    "load_mode": "outer_long_wall",
+    "n_tris": 14698,
+    "n_nodes_p2": 30481,
+    "vm_q_max_MPa": 406.91227557060927,
+    "vm_elem_max_MPa": 369.2799222601947,
+    "vm_node_max_MPa": 369.2799222601947,
+    "vm_p99_MPa": 203.71021515610929,
+    "vm_p999_MPa": 304.38557102581217,
+    "vm_p9995_MPa": 319.7438158753878,
+    "peak_xy_mm": [
+      64.25333910047294,
+      -12.248833467736336
+    ],
+    "peak_r_mm": 65.41043882195488,
+    "reg_outer_bridge_max_MPa": 164.97854396215976,
+    "reg_ribs_web_max_MPa": 406.91227557060927,
+    "reg_hub_bore_max_MPa": 167.7820954582023,
+    "max_outer_radial_growth_mm": 0.02971307211293259,
+    "max_total_disp_mm": 0.030106547131948592,
+    "sf_hs_550_q_max": 1.3516426832509296,
+    "sf_hs_550_node_max": 1.4893850622414013,
+    "sf_std_420_q_max": 1.0321635035734371,
+    "passes_sf2_550": false,
+    "total_mag_force_N_per_m": [
+      515830.5906291176,
+      1.8189894035458565e-12
+    ]
+  },
+  "rpm_18000_06mm_split": {
+    "rpm": 18000.0,
+    "load_mode": "split_normal_end",
+    "n_tris": 14698,
+    "n_nodes_p2": 30481,
+    "vm_q_max_MPa": 450.2180843600251,
+    "vm_elem_max_MPa": 398.7446728682887,
+    "vm_node_max_MPa": 398.7446728682887,
+    "vm_p99_MPa": 202.8997990471304,
+    "vm_p999_MPa": 311.8263894118997,
+    "vm_p9995_MPa": 333.30292574910925,
+    "peak_xy_mm": [
+      66.58496099101987,
+      9.955711109706298
+    ],
+    "peak_r_mm": 67.32513062650207,
+    "reg_outer_bridge_max_MPa": 160.92362086843502,
+    "reg_ribs_web_max_MPa": 450.2180843600251,
+    "reg_hub_bore_max_MPa": 170.72198247651642,
+    "max_outer_radial_growth_mm": 0.029478812312036074,
+    "max_total_disp_mm": 0.029735269758533533,
+    "sf_hs_550_q_max": 1.2216301812527426,
+    "sf_hs_550_node_max": 1.3793287720778484,
+    "sf_std_420_q_max": 0.9328812293202762,
+    "passes_sf2_550": false,
+    "total_mag_force_N_per_m": [
+      515830.5906291176,
+      1.8189894035458565e-12
+    ]
+  },
+  "rpm_19000_06mm_bonded": {
+    "rpm": 19000.0,
+    "load_mode": "outer_long_wall",
+    "n_tris": 14698,
+    "n_nodes_p2": 30481,
+    "vm_q_max_MPa": 453.3806527190971,
+    "vm_elem_max_MPa": 411.45077758002014,
+    "vm_node_max_MPa": 411.45077758002014,
+    "vm_p99_MPa": 226.97341873874265,
+    "vm_p999_MPa": 339.14565166764567,
+    "vm_p9995_MPa": 356.2577701574571,
+    "peak_xy_mm": [
+      64.25333910047294,
+      -12.248833467736336
+    ],
+    "peak_r_mm": 65.41043882195488,
+    "reg_outer_bridge_max_MPa": 183.81868632821275,
+    "reg_ribs_web_max_MPa": 453.3806527190971,
+    "reg_hub_bore_max_MPa": 186.9423964827512,
+    "max_outer_radial_growth_mm": 0.03310623158261934,
+    "max_total_disp_mm": 0.0335446404772637,
+    "sf_hs_550_q_max": 1.2131086686241235,
+    "sf_hs_550_node_max": 1.3367334076626807,
+    "sf_std_420_q_max": 0.9263738924038761,
+    "passes_sf2_550": false,
+    "total_mag_force_N_per_m": [
+      574737.1704231835,
+      -3.637978807091713e-12
+    ]
+  },
+  "rpm_19000_06mm_split": {
+    "rpm": 19000.0,
+    "load_mode": "split_normal_end",
+    "n_tris": 14698,
+    "n_nodes_p2": 30481,
+    "vm_q_max_MPa": 501.63187794433713,
+    "vm_elem_max_MPa": 444.28032995510733,
+    "vm_node_max_MPa": 444.28032995510733,
+    "vm_p99_MPa": 226.0704551111466,
+    "vm_p999_MPa": 347.43619314105763,
+    "vm_p9995_MPa": 371.3652968994776,
+    "peak_xy_mm": [
+      66.58496099101987,
+      9.955711109706298
+    ],
+    "peak_r_mm": 67.32513062650207,
+    "reg_outer_bridge_max_MPa": 179.30070102934067,
+    "reg_ribs_web_max_MPa": 501.63187794433713,
+    "reg_hub_bore_max_MPa": 190.21801133957234,
+    "max_outer_radial_growth_mm": 0.03284521989087967,
+    "max_total_disp_mm": 0.033130964144538845,
+    "sf_hs_550_q_max": 1.0964215477171688,
+    "sf_hs_550_node_max": 1.2379571250781578,
+    "sf_std_420_q_max": 0.8372673637112925,
+    "passes_sf2_550": false,
+    "total_mag_force_N_per_m": [
+      574737.1704231835,
+      -3.637978807091713e-12
+    ]
+  },
+  "passes_sf2_18k_bonded": false,
+  "cf_sleeve_sensitivity": {
+    "sleeve_thickness_mm": 1.0,
+    "radial_preload_mm": 0.08,
+    "rpm": 18000.0,
+    "steel_vm_q_max_MPa": 357.6015019300416,
+    "steel_sf_550": 1.5380248601629134,
+    "cf_hoop_max_MPa": 232.2614722327426,
+    "passes_steel_275MPa": false
+  },
+  "honesty_metrics": {
+    "vm_18k_06mm_bonded_MPa": 406.91227557060927,
+    "max_rpm_sf2_550_bonded": 14797.503664018828,
+    "max_rpm_sf2_550_split": 14067.838830571818,
+    "min_yield_MPa_sf2_18k_bonded": 813.8245511412185,
+    "min_yield_MPa_sf2_18k_split": 900.4361687200502
+  }
+}
