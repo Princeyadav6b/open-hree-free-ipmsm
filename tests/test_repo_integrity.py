@@ -178,6 +178,7 @@ def test_markdown_local_links_and_images_exist() -> None:
         REPO_ROOT / "CONTRIBUTING.md",
         REPO_ROOT / "docs" / "V5P2_FINAL_AUDIT.md",
         REPO_ROOT / "docs" / "SAFETY_AND_FMEA.md",
+        REPO_ROOT / "docs" / "TOLERANCE_STACKUP_V6P0.md",
         PARETO_DIR / "V5P3_PARETO_NOTE.md",
     ]
     link_re = re.compile(r'src="([^"]+)"|\]\(([^)#]+)\)')
@@ -194,3 +195,52 @@ def test_markdown_local_links_and_images_exist() -> None:
             if not resolved.exists():
                 missing.append(f"{md.relative_to(REPO_ROOT)} -> {target}")
     assert not missing, f"Broken local links/images: {missing}"
+
+
+def test_v6p0_packaging_cad_dxfs_and_complete_bom() -> None:
+    rep = _load_json(REPO_ROOT / "cad" / "v6p0_cad_report.json")
+    assert rep["interference_audit"]["passes_zero_interference"] is True
+    assert rep["interference_audit"]["max_intersection_volume_mm3"] == pytest.approx(0.0, abs=1e-3)
+    assert rep["interference_audit"]["interference_hits"] == []
+
+    # Packaging export sizes within GitHub limits
+    assert (REPO_ROOT / rep["exports"]["packaging_step"]).is_file()
+    assert rep["exports"]["packaging_step_MB"] < 35.0
+    assert (REPO_ROOT / rep["exports"]["cutaway_stl"]).is_file()
+    assert rep["exports"]["cutaway_stl_MB"] < 15.0
+
+    # Bearings n*dm & spline torsional SF
+    eng = rep["engineering_checks"]
+    assert eng["bearing_de"]["passes_ndm_limit"] is True
+    assert eng["bearing_nde"]["passes_ndm_limit"] is True
+    assert eng["spline_en24"]["sf_yield"] >= 3.0
+    assert eng["hollow_shaft_active_torsion"]["sf_yield"] >= 3.0
+
+    # Mass & power density consistency
+    ms = rep["mass_summary"]
+    assert 70.0 < ms["total_packaged_dry_mass_kg"] < 110.0
+    assert ms["gravimetric_power_density_kW_per_kg"] > 2.0
+
+    # Both wire-EDM DXF drawings exist & are non-empty
+    for rel in (
+        "cad/drawings/v5p2_stator_lamination_48slot.dxf",
+        "cad/drawings/v5p2_rotor_lamination_8pole_doubleV.dxf",
+        "cad/drawings/v6p0_assembly_section.png",
+    ):
+        fp = REPO_ROOT / rel
+        assert fp.is_file() and fp.stat().st_size > 10_000, f"Missing or tiny drawing: {fp}"
+
+    # Complete v6.0 BOM consistency (zero invented prices!)
+    bom_j = _load_json(REPO_ROOT / "bom" / "bom_v6p0_complete.json")
+    bom_c = REPO_ROOT / "bom" / "bom_v6p0_complete.csv"
+    assert bom_c.is_file()
+    s_json = sum(float(it["mass_kg"]) for it in bom_j["items"])
+    assert s_json == pytest.approx(ms["total_packaged_dry_mass_kg"], abs=0.01)
+    for it in bom_j["items"]:
+        assert it["supplier"] == "TBD_QUOTE"
+        assert it["unit_cost_inr"] == "TBD_QUOTE"
+    with bom_c.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == len(bom_j["items"])
+    assert sum(float(r["mass_kg"]) for r in rows) == pytest.approx(s_json, abs=1e-4)
+

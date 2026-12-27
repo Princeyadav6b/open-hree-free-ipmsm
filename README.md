@@ -1,14 +1,15 @@
-# open-hree-free-ipmsm-210kw (`v5.2.1`)
+# open-hree-free-ipmsm-210kw (`v6.0` Mechanical Packaging + `v5.2.1` Active Core)
 
-![Release](https://img.shields.io/badge/Release-v5.2.1-blue)
-![Status](https://img.shields.io/badge/Active--Core-2D--FEM%20%2B%20FEMM%204.2%20%2B%20LTspice%20Verified-blue)
+![Release](https://img.shields.io/badge/Release-v6.0-blue)
+![Active Core](https://img.shields.io/badge/Active--Core-v5.2%20Frozen%20(64.91%20kg)-blue)
+![Packaged Mass](https://img.shields.io/badge/Packaged%20Dry%20Mass-86.52%20kg%20(2.44%20kW%2Fkg)-success)
 ![Envelope](https://img.shields.io/badge/Certified%20Envelope-14%2C040%20rpm%20(21%2F21%20Digital)-success)
 ![Magnets](https://img.shields.io/badge/HREE-Zero%20Dy%2FTb%20(0%25%20Ce%20NdPrFeB)-success)
 ![Extended](https://img.shields.io/badge/18k%20rpm%20Bare%20Steel-SF%201.35%20Pareto%20Wall-orange)
 ![Code License](https://img.shields.io/badge/Code-MIT-lightgrey)
 ![Hardware License](https://img.shields.io/badge/Hardware-CERN--OHL--P--2.0-lightgrey)
 
-Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Traction IPMSM** active-core reference design (**`v5.2.1`**, frozen `v5.2` geometry `y129_tw58_s240_L210`), complete with Python P2 nonlinear FEM (`scikit-fem` + `Gmsh`), independent **FEMM 4.2** and **ADI LTspice** cross-verification, `build123d` STEP/STL CAD (`0.1802 mm³` volume closure), structured BOM, DFMEA safety analysis, automated CI integrity tests, and the `v5.3` rib-redistribution Pareto-wall study.
+Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Traction IPMSM** reference design combining the frozen **`v5.2`** active core (`y129_tw58_s240_L210`, `64.911 kg`), full **`v6.0`** parametric mechanical packaging (`Al 6061-T6` jacketed housing, bolted DE/NDE end-bells, `EN24` hollow spline shaft, `6208/6008-HYB` bearings, resolver, oil union, 3-phase HV terminal box — **`86.522 kg` dry, `2.44 kW/kg`, `0.000 mm³` interference**), production 2D wire-EDM `.dxf` lamination drawings, GD&T tolerance stack-up, structured BOMs, DFMEA safety analysis, and the `v5.3` Pareto-wall study.
 
 > **Release `v5.2.1` Scope Note (`2026-12-27`, Option A):** Re-baselines the headline digital certification envelope to **`14,040 rpm` overspeed** (`8.0:1` gearbox), where all **`21 / 21`** active-core simulation gates pass (`SF = 2.22` bonded / `2.01` split on `550 MPa` steel). Zero solver outputs were modified; the raw `18,000 rpm` `SF = 1.35` bare-steel check remains transparently reported as an extended target / hard Pareto wall (`v5.3`). **2D-FEM + FEMM 4.2 + ADI LTspice verified active-core digital baseline; NOT physical dyno-certified hardware.**
 
@@ -23,6 +24,23 @@ Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Tractio
 ![v5.2 Torque-Speed Envelope](docs/plots/torque_speed_v5p2.png)
 
 ![v5.3 Rib-Redistribution Pareto Wall](pareto_study_v5p3/pareto_v5p3.png)
+
+---
+
+## `v6.0` Mechanical Packaging, Wire-EDM DXFs & Tolerance Stack-Up
+
+![v6.0 Mechanical Packaging Axial Section](cad/drawings/v6p0_assembly_section.png)
+
+| Subsystem / Metric | Specification / Computed Value | Source |
+|---|---|---|
+| **Frozen Active Core (`v5.2`)** | `64.911 kg` (`D_so 232.8 / D_ro 152.0 / L 210.0 mm`, `Ø44 / Ø14` shaft slice deducted) | [`docs/results_json/v5p2_thermal_results.json`](docs/results_json/v5p2_thermal_results.json) |
+| **Packaged Dry Mass (`v6.0`)** | **`86.522 kg`** (`+21.611 kg` net packaging incl. `0.42 kg` fasteners/O-rings) → **`2.44 kW/kg`** (`210.7 kW` pk) | [`cad/v6p0_cad_report.json`](cad/v6p0_cad_report.json) |
+| **CAD Interference Audit** | **`0.000000 mm³` max intersection** across `30` checked pairs (`0` hits) | [`cad/v6p0_cad_report.json`](cad/v6p0_cad_report.json) |
+| **Housing & Cooling Jacket** | `Al 6061-T6`, `Ø232.8 mm` bore (`8.0 mm` inner wall), `8×` `18×6 mm` channels, `Ø272.8 mm` OD, twin O-rings, 4-pt `M12` mount | [`cad/v6p0_mechanical_packaging.step`](cad/v6p0_mechanical_packaging.step) (`1.11 MB`) |
+| **Bearings @ `14,040 rpm`** | DE fixed `6208-HYB` (`n·d_m = 842,400`, `L10h = 6,516 h` est.) · NDE float `6008-HYB` (`n·d_m = 758,160`, `±1.5 mm` float) | [`docs/TOLERANCE_STACKUP_V6P0.md`](docs/TOLERANCE_STACKUP_V6P0.md) |
+| **EN24 Hollow Shaft & Spline** | `L = 426 mm`, `Ø14 mm` oil bore + `6× Ø3.5 mm` jets, solid `DIN 5480 W36×1.5×22` spline (`τ = 54.0 MPa`, **`SF = 9.09`**) | [`cad/v6p0_cad_report.json`](cad/v6p0_cad_report.json) |
+| **Airgap / Shrink-Fit (`Ø44`)** | `14,040 rpm` airgap: WC `[0.924, 1.082] mm`, RSS `[0.971, 1.035] mm` · `H6/u6` fit (`SF = 5.29` hot @ `14,040 rpm`) | [`docs/TOLERANCE_STACKUP_V6P0.md`](docs/TOLERANCE_STACKUP_V6P0.md) |
+| **Exports & Wire-EDM DXFs** | Cutaway STL (`1.33 MB`): [`cad/v6p0_motor_cutaway.stl`](cad/v6p0_motor_cutaway.stl) · DXFs: [`stator`](cad/drawings/v5p2_stator_lamination_48slot.dxf), [`rotor`](cad/drawings/v5p2_rotor_lamination_8pole_doubleV.dxf) · Complete BOM: [`csv`](bom/bom_v6p0_complete.csv), [`json`](bom/bom_v6p0_complete.json) | `cad/drawings/`, `bom/` |
 
 ---
 
