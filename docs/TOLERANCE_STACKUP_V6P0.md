@@ -92,4 +92,16 @@ Lamé thick-wall concentric-cylinder model (`r_i = 7.0 mm`, `r_b = 22.0 mm`, con
 
 *(`*` Torque transmitted positively via `DIN 6885` parallel key, dowel/face pins, or axially preloaded tie-bolt end-plates; even at `150/105 °C`, `H6/r6` alone gives `SF_tq = 0.00`, confirming mechanical anti-rotation locking is mandatory.)*
 
-**Updated `v6.2` Production Decision:** Replace `H6/u6` with **`Ø44 H6/r6 (18..50 µm)`** (or `H6/p6`) **+ positive key/face-pin torque lock**. (In `v6.3`, when thickening the hollow shaft to `Ø50–54 mm` for `N_cr1 >= 18,252 rpm`, re-evaluate the hub shrink-fit / keyway stress on the larger bore.)
+**Updated `v6.2` Production Decision:** Replace `H6/u6` with **`Ø44 H6/r6 (18..50 µm)`** (or `H6/p6`) **+ positive key/face-pin torque lock**.
+
+---
+
+## 6. `v6.3` Final Closure Addendum (`2026-12-27`) — `FM-09` Closed (Zero Bore Mismatch)
+
+Evaluated via `2D` plane-stress FEA (`H6/r6` max `50 µm` interference, `p = 69.71 MPa` + `14,040 rpm` centrifugal load) in [`docs/results_json/v6p3_closure_results.json`](results_json/v6p3_closure_results.json):
+
+- **Bore & Shaft:** Frozen `v5.2` **`Ø44.0 mm` H6/r6 (`18..50 µm`)** preserved (`0.000 mm` mismatch; `386.0 mm` EN24 shaft, recessed `239.5 mm` bearing span → **`N_cr1 = 18,933 rpm` (`1.35× 14,040 rpm`)**).
+- **Rejected — `DIN 6885-A 12×8` Keyway (`r = 0.8 mm`):** `35,435` tris → peak notch VM = **`681.6 MPa` (`SF = 0.81` — FAIL)**.
+- **Selected — `8× Ø5.0 mm` `DIN 6325` (`100Cr6`) Hardened Axial Dowel Pins @ `PCD Ø73.0 mm` (`q`-axis, `10.99 mm` clear to L2 cavities):** `86,170` tris → peak VM = **`260.6 MPa` (`SF = 2.11 >= 2.00` — PASS)**; single-end pin shear `66.5 MPa` (`SF = 10.38`); CRNO bearing `13.1 MPa` (`SF = 42.14`).
+- **Skew Mid-Stack Separator:** `1.0 mm` non-magnetic `SS 304` shim (`Ø150.0 / Ø44.0 mm`, `0.129 kg`) inserted at `Z = [104.5, 105.5 mm]`.
+- **OCCT Audit (`cad/v6p3_cad_report.json`):** **`0.000000 mm³`** interference across **`63`** checked pairs (incl. all `16` pins, `386 mm` shaft & `SS 304` shim vs actual 2-step `3.75°` skewed rotor). Packaged dry mass: **`84.868 kg` (`2.48 kW/kg`)**.

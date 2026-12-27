@@ -1,0 +1,81 @@
+{
+  "release": "v6.3",
+  "fm09_closure_status": "CLOSED (PASS)",
+  "bore_mismatch_mm": 0.0,
+  "em_continuity_note": "Frozen v5.2 \u00d844.0 mm rotor bore preserved intact; 8x \u00d85 mm pin holes sit deep in solid q-axis rotor back-iron (>= 10.99 mm inside L2 magnet cavities) \u2014 zero airgap/flux-barrier impact.",
+  "pinhole_min_ligament_to_cavity_mm": 10.98599870692736,
+  "midstack_shim_spec": "1.0 mm SS 304 non-magnetic separator shim, OD 150.0 / ID 44.0 mm, Z=[104.5, 105.5 mm], mass=0.1292 kg",
+  "hub_torque_lock_fea": {
+    "rejected_keyway": {
+      "feature": "DIN 6885-A 12x8 keyway (r=0.8 mm)",
+      "n_tris": 35435,
+      "p_cold14_H6r6_max50um_MPa": 69.70895673229086,
+      "vm_max_MPa": 681.6362627786023,
+      "vm_p995_MPa": 242.91673811701844,
+      "sf_550MPa": 0.8068819545456634,
+      "passes_sf_ge_2p0": false
+    },
+    "selected_pins": {
+      "feature": "8x \u00d85.0 mm DIN 6325 dowel pins @ PCD \u00d873.0 mm (q-axis)",
+      "n_tris": 86170,
+      "p_cold14_H6r6_max50um_MPa": 69.70895673229086,
+      "vm_max_MPa": 260.6421661900068,
+      "vm_p995_MPa": 200.6405122059997,
+      "sf_550MPa": 2.1101727630634133,
+      "passes_sf_ge_2p0": true
+    }
+  },
+  "rotordynamics_v6p3": {
+    "configuration": "Step A: frozen v5.2 \u00d844.0 mm bore, 386 mm EN24 shaft, recessed DE 6208-HYB (-15.5) & NDE 6008-HYB (+224.0), span=239.5 mm",
+    "rotor_plus_shim_mass_kg": 25.006413503953013,
+    "nominal_k_brg_N_per_m": 150000000.0,
+    "N_cr1_bw_1X_crossing_rpm": 18933.42435359955,
+    "margin_ratio_vs_14040": 1.348534498119626,
+    "passes_1p3x_14040_nominal": true,
+    "torsional_mode1_fixed_spline_Hz": 230.5582962925846,
+    "bearing_stiffness_sweep": [
+      {
+        "k_brg_N_per_m": 100000000.0,
+        "N_cr1_bw_1X_rpm": 17675.99046230316,
+        "margin_vs_14040": 1.2589736796512223,
+        "mode1_fw_rpm_at_14k": 17844.0310504605,
+        "mode2_bw_rpm_at_14k": 18981.685852010327,
+        "passes_1p3x_14040": false
+      },
+      {
+        "k_brg_N_per_m": 120000000.0,
+        "N_cr1_bw_1X_rpm": 18287.858366966248,
+        "margin_vs_14040": 1.3025540147411858,
+        "mode1_fw_rpm_at_14k": 18521.51567275255,
+        "mode2_bw_rpm_at_14k": 19896.839620699604,
+        "passes_1p3x_14040": true
+      },
+      {
+        "k_brg_N_per_m": 150000000.0,
+        "N_cr1_bw_1X_rpm": 18933.42435359955,
+        "margin_vs_14040": 1.348534498119626,
+        "mode1_fw_rpm_at_14k": 19255.318107883588,
+        "mode2_bw_rpm_at_14k": 20937.261659799413,
+        "passes_1p3x_14040": true
+      },
+      {
+        "k_brg_N_per_m": 200000000.0,
+        "N_cr1_bw_1X_rpm": 19607.25963115692,
+        "margin_vs_14040": 1.3965284637576154,
+        "mode1_fw_rpm_at_14k": 20046.2675984296,
+        "mode2_bw_rpm_at_14k": 22125.629941199073,
+        "passes_1p3x_14040": true
+      },
+      {
+        "k_brg_N_per_m": 300000000.0,
+        "N_cr1_bw_1X_rpm": 20300.58443546295,
+        "margin_vs_14040": 1.445910572326421,
+        "mode1_fw_rpm_at_14k": 20891.810948445673,
+        "mode2_bw_rpm_at_14k": 23485.241378263116,
+        "passes_1p3x_14040": true
+      }
+    ]
+  },
+  "step_b_backup_note": "If bearing compliance drops k_brg <= 1.0e8 N/m in detailed gearbox testing, Step B (\u00d850/\u00d845 + 255 mm span -> 18,937 rpm @ 1.0e8 N/m) remains documented as future margin backup.",
+  "runtime_s": 18.30829095840454
+}

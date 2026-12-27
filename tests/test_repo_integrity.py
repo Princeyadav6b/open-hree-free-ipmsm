@@ -36,7 +36,7 @@ def _load_json(path: Path) -> dict:
 def test_python_modules_compile_and_have_no_hardcoded_local_paths() -> None:
     fea3d_dir = REPO_ROOT / "simulation" / "fea_3d"
     py_files = sorted(list(PY_DIR.glob("*.py")) + list(PARETO_DIR.glob("*.py")) + list(fea3d_dir.glob("*.py")))
-    assert len(py_files) == 15, f"Expected 15 python modules, found {len(py_files)}"
+    assert len(py_files) == 16, f"Expected 16 python modules, found {len(py_files)}"
     for fp in py_files:
         py_compile.compile(str(fp), doraise=True)
         txt = fp.read_text(encoding="utf-8")
@@ -182,6 +182,8 @@ def test_markdown_local_links_and_images_exist() -> None:
         REPO_ROOT / "docs" / "TOLERANCE_STACKUP_V6P0.md",
         REPO_ROOT / "docs" / "CONTROL_AND_INVERTER_V6P1.md",
         REPO_ROOT / "docs" / "MULTIPHYSICS_3D_V6P2.md",
+        REPO_ROOT / "docs" / "ASSEMBLY_AND_TEST_MANUAL_V6P3.md",
+        REPO_ROOT / "docs" / "BENCHMARK_COMPARISON.md",
         PARETO_DIR / "V5P3_PARETO_NOTE.md",
     ]
     link_re = re.compile(r'src="([^"]+)"|\]\(([^)#]+)\)')
@@ -370,6 +372,60 @@ def test_v6p2_multiphysics_and_honest_gates() -> None:
     ):
         fp = REPO_ROOT / rel
         assert fp.is_file() and fp.stat().st_size > 20_000, f"Missing/tiny plot: {fp}"
+
+
+def test_v6p3_fm09_closure_and_phase6_deliverables() -> None:
+    cl = _load_json(RESULTS_DIR / "v6p3_closure_results.json")
+    cad = _load_json(REPO_ROOT / "cad" / "v6p3_cad_report.json")
+
+    # FM-09 closure: zero bore mismatch, rotordynamics >= 18,252 rpm, pins SF >= 2.0/2.5
+    assert cl["fm09_closure_status"] == "CLOSED (PASS)"
+    assert cl["bore_mismatch_mm"] == 0.0
+    assert cl["pinhole_min_ligament_to_cavity_mm"] >= 4.0
+    assert cl["rotordynamics_v6p3"]["passes_1p3x_14040_nominal"] is True
+    assert cl["rotordynamics_v6p3"]["N_cr1_bw_1X_crossing_rpm"] >= 18_252.0
+    assert cl["hub_torque_lock_fea"]["rejected_keyway"]["passes_sf_ge_2p0"] is False
+    assert cl["hub_torque_lock_fea"]["selected_pins"]["passes_sf_ge_2p0"] is True
+    assert cl["hub_torque_lock_fea"]["selected_pins"]["sf_550MPa"] >= 2.0
+
+    # CAD interference & mass audit
+    assert cad["interference_audit"]["passes_zero_interference"] is True
+    assert cad["interference_audit"]["max_intersection_volume_mm3"] == pytest.approx(0.0, abs=1e-3)
+    assert cad["interference_audit"]["pairs_checked"] >= 60
+    assert cad["engineering_checks"]["torque_lock_pins"]["passes_sf_ge_2p5"] is True
+    assert cad["engineering_checks"]["bearing_de"]["passes_ndm_limit"] is True
+    assert cad["engineering_checks"]["bearing_nde"]["passes_ndm_limit"] is True
+    assert 70.0 < cad["mass_summary"]["total_packaged_dry_mass_kg"] < 95.0
+
+    # Exports, v6.3 DXF, plots & Phase 6 docs exist
+    for rel in (
+        "cad/v6p3_mechanical_packaging.step",
+        "cad/v6p0_motor_cutaway.stl",
+        "cad/drawings/v6p3_rotor_lamination_8pole_doubleV.dxf",
+        "cad/drawings/v6p3_assembly_section.png",
+        "docs/plots/v6p3_campbell_rotordynamics.png",
+        "docs/ASSEMBLY_AND_TEST_MANUAL_V6P3.md",
+        "docs/BENCHMARK_COMPARISON.md",
+    ):
+        fp = REPO_ROOT / rel
+        assert fp.is_file() and fp.stat().st_size > 2_000, f"Missing/tiny v6.3 file: {fp}"
+
+    # Sourcing template CSV: zero fabricated quotes!
+    sc = REPO_ROOT / "bom" / "sourcing_and_costing_template_india.csv"
+    assert sc.is_file()
+    with sc.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) >= 20
+    for r in rows:
+        assert r["unit_cost_proto_inr"] == "TBD_QUOTE"
+        assert r["unit_cost_100u_inr"] == "TBD_QUOTE"
+        assert r["supplier_name"] == "TBD"
+
+    # Stray duplicate root LICENSE removed; dual licenses kept
+    assert not (REPO_ROOT / "LICENSE").exists()
+    assert (REPO_ROOT / "LICENSE-CODE").is_file()
+    assert (REPO_ROOT / "LICENSE-HARDWARE").is_file()
+
 
 
 

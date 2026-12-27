@@ -1,17 +1,19 @@
-# open-hree-free-ipmsm-210kw (`v6.2` Multiphysics + `v6.1` Control + `v6.0` Mechanical + `v5.2.1` Active Core)
+# open-hree-free-ipmsm-210kw (`v6.3` Digital-Turnkey EV Traction Motor)
 
-![Release](https://img.shields.io/badge/Release-v6.2-blue)
+![Release](https://img.shields.io/badge/Release-v6.3%20Digital--Turnkey-brightgreen)
 ![Active Core](https://img.shields.io/badge/Active--Core-v5.2%20Frozen%20(64.91%20kg)-blue)
-![Packaged Mass](https://img.shields.io/badge/Packaged%20Dry%20Mass-86.52%20kg%20(2.44%20kW%2Fkg)-success)
+![Packaged Mass](https://img.shields.io/badge/Packaged%20Dry%20Mass-84.87%20kg%20(2.48%20kW%2Fkg)-success)
 ![Peak Eff](https://img.shields.io/badge/Motor--Only%20Peak%20Eff-98.34%25-success)
 ![WLTP](https://img.shields.io/badge/WLTP%20Cycle%20Eff-96.91%25%20(Tm%2072.5%C2%B0C)-success)
-![Envelope](https://img.shields.io/badge/Active--Core%20EM%2FStruct-14%2C040%20rpm%20(21%2F21)-success)
-![Rotordynamics](https://img.shields.io/badge/v6.0%20Shaft%20Ncr1-13%2C912%20rpm%20(v6.3%20Action)-orange)
+![FM-09](https://img.shields.io/badge/FM--09%20Rotordynamics-CLOSED%20(18%2C933%20rpm%20%7C%201.35x)-success)
 ![Magnets](https://img.shields.io/badge/HREE-Zero%20Dy%2FTb%20(0%25%20Ce%20NdPrFeB)-success)
+![Hardware Status](https://img.shields.io/badge/Physical%20Dyno-Pending%20Hardware%20Build-orange)
 ![Code License](https://img.shields.io/badge/Code-MIT-lightgrey)
 ![Hardware License](https://img.shields.io/badge/Hardware-CERN--OHL--P--2.0-lightgrey)
 
-Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Traction IPMSM** reference design combining the frozen **`v5.2`** active core (`y129_tw58_s240_L210`, `64.911 kg`), **`v6.0`** mechanical packaging (**`86.522 kg` dry, `2.44 kW/kg`, `0.000 mm³` interference**), **`v6.1`** nonlinear FEM `(Id, Iq)` control LUTs & `10 kHz` FOC simulator (`98.34%` motor-only peak eff, closed `−838 A` ASC demag check), and **`v6.2`** 3D multiphysics verification (skewed rotor FEA, biaxial shrink-fit resolution, Timoshenko rotordynamics, 3D `L_ew`/fringing, cooling hydraulics, 3D stator thermal FEA, `1,800 s` WLTP, and `N = 2,000` Monte Carlo sensitivity).
+Open-source **210 kW / 380 Nm HREE-Free (Zero Dy/Tb) 48-slot / 8-pole EV Traction IPMSM** digital-turnkey reference design (**zero bore mismatch** on the frozen `Ø44.0 mm` `v5.2` rotor bore, **`84.868 kg` dry / `2.48 kW/kg`**, **`0.000000 mm³`** interference across `63` pairs, **`FM-09` CLOSED**). Licensed dual-mode: **MIT** ([`LICENSE-CODE`](LICENSE-CODE)) for software/scripts and **CERN-OHL-P-2.0** ([`LICENSE-HARDWARE`](LICENSE-HARDWARE)) for CAD/DXFs/hardware.
+
+> **Final Digital-Turnkey Status (`v6.3`, `2026-12-27`):** Every digital engineering gate within the **`14,040 rpm` overspeed envelope** passes — active-core EM/demag/structural (`21/21`), independent `FEMM 4.2` & `ADI LTspice`, `v6.1` nonlinear LUTs & `10 kHz` FOC (`98.34%` peak, closed `−838 A` ASC demag), `v6.2` 3D multiphysics/hydraulics/WLTP/Monte Carlo, and `v6.3` `FM-09` closure (`N_cr1 = 18,933 rpm`, `H6/r6` + `8× Ø5` `DIN 6325` pins `SF_hub = 2.11`, `1.0 mm SS 304` shim). **Physical dyno testing, spin-burst qualification & quotes remain PENDING HARDWARE BUILD.** The raw `18,000 rpm` bare-steel Pareto wall (`SF = 1.35`, `v5.3`) remains transparently documented as extended future work.
 
 > **Release `v5.2.1` Scope Note (`2026-12-27`, Option A):** Re-baselines the headline digital certification envelope to **`14,040 rpm` overspeed** (`8.0:1` gearbox), where all **`21 / 21`** active-core simulation gates pass (`SF = 2.22` bonded / `2.01` split on `550 MPa` steel). Zero solver outputs were modified; the raw `18,000 rpm` `SF = 1.35` bare-steel check remains transparently reported as an extended target / hard Pareto wall (`v5.3`). **2D-FEM + FEMM 4.2 + ADI LTspice verified active-core digital baseline; NOT physical dyno-certified hardware.**
 
@@ -80,6 +82,34 @@ Full report, `gmsh 5.0.0` + `TetP1` mesh/residual transparency (`ccx`/`ElmerSolv
 
 ---
 
+## `v6.3` Turnkey Closure (`FM-09` Closed) & Phase 6 Deliverables
+
+- **`FM-09` Closure (Zero Bore Mismatch — Step A):** Recessed `6208-HYB` / `6008-HYB` bearings inside the `Ø160 mm` end-winding inner pocket (**`30–36 mm` radial clearance**, span `310.5 → 239.5 mm`, shaft `426 → 386 mm`), lifting **`N_cr1(1X BW)` from `13,912` → `18,933 rpm` (`1.35× 14,040 rpm` PASS!)**, torsional **`230.6 Hz`**.
+- **Keyless Torque Lock (`H6/r6` + `8× Ø5.0 DIN 6325` q-axis dowel pins @ `PCD Ø73.0`):** Avoids `DIN 6885` keyway notch (`681.6 MPa`, `SF = 0.81` FAIL) → **`260.6 MPa` (`SF_hub = 2.11` PASS)**, pin shear **`SF = 10.38`** (1-end worst case), CRNO bearing **`SF = 42.14`**, `10.99 mm` steel ligament to L2 cavities.
+- **Skew Separator Shim:** `1.0 mm` non-magnetic **`SS 304`** (`Ø150 / Ø44 mm`, `0.129 kg`) decouples the two `105 mm` skewed sub-stacks.
+- **Turnkey CAD & Audit (`cad/v6p3_cad_report.json`):** **`84.868 kg` dry (`2.48 kW/kg`)**, **`0.000000 mm³` interference / `63` pairs** (incl. pins/shaft/shim vs skewed rotor). Exports: [`v6p3_mechanical_packaging.step`](cad/v6p3_mechanical_packaging.step) (`1.28 MB`), updated [`v6p0_motor_cutaway.stl`](cad/v6p0_motor_cutaway.stl) (`1.91 MB`), [`v6p3_rotor_lamination_8pole_doubleV.dxf`](cad/drawings/v6p3_rotor_lamination_8pole_doubleV.dxf).
+- **Phase 6 Docs:** [`docs/ASSEMBLY_AND_TEST_MANUAL_V6P3.md`](docs/ASSEMBLY_AND_TEST_MANUAL_V6P3.md) · [`bom/sourcing_and_costing_template_india.csv`](bom/sourcing_and_costing_template_india.csv) (`TBD_QUOTE` — zero invented prices) · [`docs/BENCHMARK_COMPARISON.md`](docs/BENCHMARK_COMPARISON.md)
+
+![v6.3 Turnkey Mechanical Packaging Blueprint](cad/drawings/v6p3_assembly_section.png)
+
+![v6.3 Campbell Rotordynamics Diagram — FM-09 Closed](docs/plots/v6p3_campbell_rotordynamics.png)
+
+### Master Verification Scorecard (`v6.3` Digital-Turnkey Status)
+
+| Domain / Gate | Computed Value | Gate | Status |
+|---|---|---|---|
+| Frozen Active Core (`v5.2`, `14,040 rpm` env.) | `381.07 Nm` (`210.7 kW`), `2.23%` rip, `64.911 kg`, `SF=2.22 / 2.01` | `21 / 21` active gates | **PASS (Digital)** |
+| External Cross-Verification | `FEMM 4.2` (`+1.89% / -1.07%`) · `ADI LTspice` (`<= 0.041%`) | `<= 2% / < 0.5%` | **PASS (Digital)** |
+| `v6.1` Control, Efficiency & ASC Demag | `98.34%` pk · FOC settle `1.60 ms` (`1.12%` err) · `-838 A` `0.098%` demag | `< 2%` err, `< 0.5%` | **PASS (Digital)** |
+| `v6.2` Hydraulics, 3D Thermal & WLTP | `ΔP = 0.80 kPa` · 3D Cu `91.1 °C` · WLTP `96.91%`, `Tm = 72.5 °C` | `< 50 kPa, < 180/150 °C` | **PASS (Digital)** |
+| `v6.2` Monte Carlo (`N = 2,000` LHS) | `SF_14k P5 = 2.19`, `P(SF >= 2.0) = 100.00%`, cold UCG `3σ = 591.6 V` | `>= 99.7%` | **PASS (Digital)** |
+| `v6.3` `FM-09` Rotordynamics & Hub Lock | `N_cr1 = 18,933 rpm` (`1.35×`) · `H6/r6 + 8×Ø5` `SF_hub = 2.11`, `SF_pin = 10.38` | `>= 18,252 rpm, SF>=2.0` | **PASS (Digital)** |
+| `v6.3` Packaging CAD & Interference | **`84.868 kg` (`2.48 kW/kg`)**, **`0.000000 mm³` / `63` pairs**, `0` bore mismatch | `0.000 mm³` | **PASS (Digital)** |
+| Extended Target (`18,000 rpm` bare steel) | `406.9 MPa` (`SF = 1.35`, `v5.3` Pareto wall — CF sleeve / high-`σ_y` future) | `SF >= 2.0` | **Pareto Wall** |
+| Physical Prototype / Spin-Pit / Dyno | Hardware build, hipot, `2.5 bar`, `G2.5`, `14,040 rpm` spin & `400 V` dyno | ISO / AIS-038 | **Pending Hardware Build** |
+
+---
+
 ## Engineering Scope & Safety Disclaimer
 
 - **Certified Digital Overspeed Envelope (`14,040 rpm`, `8.0:1` gearbox — `21 / 21` PASS):** On `0.6 mm` 2D plane-stress FEA (`550 MPa` Indian HS CRNO, `k_stk = 0.96`, zero magnet tensile credit), **`14,040 rpm`** achieves **`247.6 MPa` bonded (`SF = 2.22 >= 2.00`)** and **`273.9 MPa` unbonded split-end (`SF = 2.01 >= 2.00`)**. Max certified overspeed for `SF = 2.00` is **`14,798 rpm`** (bonded) / **`14,068 rpm`** (split). With an **`8.0:1` single-speed gearbox** (`R_tire = 0.365 m` reference), `11,700 rpm` nominal ≈ `201.2 km/h` and `14,040 rpm` (+20% overspeed) ≈ `241.5 km/h` (see [pareto_study_v5p3/V5P3_PARETO_NOTE.md](pareto_study_v5p3/V5P3_PARETO_NOTE.md) for the `10.5:1` / `184.0 km/h` comparison and zone-by-zone proof).
@@ -143,25 +173,27 @@ Derived directly from [`docs/results_json/v5p2_final_audit_matrix.json`](docs/re
 
 ```text
 open-hree-free-ipmsm-210kw/
-├── bom/                        # Active-core v5.2 & complete v6.0 BOMs (TBD_QUOTE)
-├── cad/                        # v5p2_ipmsm.step, v6p0 packaging STEP/STL, drawings/*.dxf & PNG
+├── bom/                        # v5.2/v6.0 BOMs + India sourcing/costing template (TBD_QUOTE)
+├── cad/                        # v5p2/v6p3 STEP, updated cutaway STL, drawings/*.dxf & blueprints
 ├── control/                    # v6.1 dq LUTs (.json/.csv), MTPA/FW, 10 kHz FOC, VESC/OpenInverter
 ├── simulation/
 │   ├── python_fem/             # Self-contained v5.2 P2 FEM, structural, thermal, CAD & runner scripts
-│   ├── fea_3d/                 # v6.2 gmsh 3D TetP1 elasticity/EM/thermal, rotordynamics, WLTP & MC
+│   ├── fea_3d/                 # v6.2 3D TetP1 multiphysics + v6.3 FM-09 closure scripts
 │   ├── femm42/                 # v5p2_ipmsm.fem, v5p2_femm_run.lua, femm_v5p2_results.json
 │   └── ltspice/                # inverter_v5p2.cir, v5p2_spice_results.json
 ├── pareto_study_v5p3/          # v5p3_screen.py, V5P3_PARETO_NOTE.md, JSON & Pareto plot
-├── tests/                      # Automated pytest regression & integrity suite
+├── tests/                      # Automated pytest regression & integrity suite (10 tests)
 ├── .github/workflows/ci.yml    # GitHub Actions CI (Ubuntu + Python 3.11)
 ├── docs/
 │   ├── V5P2_FINAL_AUDIT.md     # Complete 21-gate numerical audit report (v5.2.1 scope)
-│   ├── SAFETY_AND_FMEA.md      # DFMEA, nonlinear UCG @ 14,040 rpm, closed -838 A ASC & FM-09
-│   ├── TOLERANCE_STACKUP_V6P0.md # v6.0 stack-up + v6.2 biaxial shrink-fit addendum
+│   ├── SAFETY_AND_FMEA.md      # DFMEA (FM-02 & FM-09 CLOSED digitally), UCG & HV requirements
+│   ├── TOLERANCE_STACKUP_V6P0.md # v6.0 stack-up + v6.2/v6.3 H6/r6 pin-lock addenda
 │   ├── CONTROL_AND_INVERTER_V6P1.md # v6.1 control, efficiency map & FOC documentation
 │   ├── MULTIPHYSICS_3D_V6P2.md # v6.2 3D multiphysics, rotordynamics, WLTP & Monte Carlo
-│   ├── plots/                  # v5.2 & v6.2 publication plots
-│   └── results_json/           # Raw solver JSON outputs (incl. v6p2_multiphysics_results.json)
+│   ├── ASSEMBLY_AND_TEST_MANUAL_V6P3.md # Phase 6 workshop build, QA, hipot & dyno SOP
+│   ├── BENCHMARK_COMPARISON.md # Honest OEM traction motor comparison (sim vs dyno caveated)
+│   ├── plots/                  # v5.2, v6.2 & v6.3 publication plots
+│   └── results_json/           # Raw solver JSONs (incl. v6p2 & v6p3_closure_results.json)
 ├── media/                      # Studio rotor showcase render
 ├── BOM_AND_MANUFACTURING.md    # Mass breakdown, materials, winding & prototype build notes
 ├── CITATION.cff                # Machine-readable academic/engineering citation
